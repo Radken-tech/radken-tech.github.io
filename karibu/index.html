@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
 <meta name="description" content="Karibu AFCON by Radken Consolidated: a free English and Swahili visitor guide to Dar es Salaam for AFCON 2027 fans. Places to stay, eat and watch matches, fixtures and local tips.">
-<meta property="og:title" content="Karibu AFCON · Radken Consolidated">
+<meta property="og:title" content="Karibu AFCON (sample) · Radken Consolidated">
 <meta property="og:description" content="Your Dar es Salaam visitor guide for AFCON 2027, brought to you by Radken Consolidated.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Karibu AFCON · Radken Consolidated</title>
@@ -39,6 +40,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 header::after{content:"";display:block;height:6px;background:var(--bead)}
 header .wrap{padding-block:14px 12px;display:flex;flex-direction:column;gap:10px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.samplebar{background:var(--gold);color:#151300;font:600 .74rem var(--body);text-align:center;padding:5px max(16px,env(safe-area-inset-right,0px)) 5px max(16px,env(safe-area-inset-left,0px))}
 .brand b{color:var(--gold);font-weight:800}
 .bwrap{display:flex;align-items:center;gap:10px;min-width:0}
 .rlogo{width:38px;height:38px;flex-shrink:0;border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--night-ink) 18%,transparent)}
@@ -133,6 +135,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding-block:8px}
 
 </head>
 <body>
+<div class="samplebar" id="samplebar">Sample preview by Radken Consolidated · listings are examples, not real businesses</div>
 <header>
   <div class="wrap">
     <div class="top">
@@ -206,6 +209,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const ICON={explore:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',guide:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',match:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/>',biz:'<path d="M3 9 5 4h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'};
 function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,3200)}
 function chrome(){
+  $("samplebar").textContent=lang==="en"?"Sample preview by Radken Consolidated · listings are examples, not real businesses":"Mfano wa awali na Radken Consolidated · biashara zilizoorodheshwa ni za mfano";
   $("t-sub").textContent=t("sub"); $("rk-p").textContent=lang==="en"?"One trusted partner for your tech, design, people and growth, powered by smart systems, in Tanzania and Kenya.":"Mshirika mmoja unayemwamini kwa teknolojia, ubunifu, watu na ukuaji wa biashara yako, kwa mifumo janja, Tanzania na Kenya."; $("t-foot").textContent=t("foot");
   $("l-en").setAttribute("aria-pressed",lang==="en"); $("l-sw").setAttribute("aria-pressed",lang==="sw");
   document.documentElement.lang=lang;
