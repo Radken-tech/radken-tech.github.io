@@ -123,58 +123,52 @@
 </style>
 </head>
 <body>
+<style>
+  .lang{display:flex;background:#fff;border:1px solid var(--sand-2);border-radius:999px;padding:3px;gap:2px}
+  .lang button{border:0;background:transparent;font:600 .8rem Inter,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--muted)}
+  .lang button.on{background:var(--ocean);color:#fff}
+  .navr{display:flex;align-items:center;gap:10px}
+  .logo,.navr .btn{white-space:nowrap}
+  @media(max-width:520px){.navr .btn{display:none}}
+</style>
 
-<div class="ribbon"><b>Concept by Radken</b> · Design proposal for Kunduchi View Resort, not the official website</div>
+<div class="ribbon"><b>Concept by Radken</b> · <span data-sw="Pendekezo la muundo kwa Kunduchi View Resort, si tovuti rasmi">Design proposal for Kunduchi View Resort, not the official website</span></div>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="#">Kunduchi <span>View</span></a>
     <div class="links">
-      <a href="#menu">Menu</a><a href="#bar">Bar &amp; Live</a><a href="#events">Events</a><a href="#weekly">This week</a><a href="#book">Visit</a>
+      <a href="#menu" data-sw="Menyu">Menu</a><a href="#bar" data-sw="Baa &amp; Live">Bar &amp; Live</a><a href="#events" data-sw="Matukio">Events</a><a href="#weekly" data-sw="Wiki hii">This week</a><a href="#book" data-sw="Tutembelee">Visit</a>
     </div>
-    <a class="btn" href="https://wa.me/255716822841" target="_blank" rel="noopener">Book on WhatsApp</a>
+    <div class="navr">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="sw">SW</button></div>
+      <a class="btn" href="https://wa.me/255716822841" target="_blank" rel="noopener" data-sw="Weka nafasi">Book</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
-  <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle cx="880" cy="300" r="70" fill="#fde3b5" opacity=".9"/>
-    <path d="M0 470 Q300 440 600 470 T1200 460 V800 H0Z" fill="#127a8f" opacity=".55"/>
-    <path d="M0 540 Q300 510 600 545 T1200 530 V800 H0Z" fill="#0f5c6e" opacity=".8"/>
-    <path d="M0 640 Q400 600 800 650 T1200 630 V800 H0Z" fill="#e9d3ae"/>
-    <g fill="#0a2f38">
-      <path d="M150 640 C155 560 165 500 190 430 L196 432 C176 500 168 560 166 640Z"/>
-      <path d="M192 432 c-40 -10 -80 10 -100 40 c35 -18 70 -25 100 -36z"/>
-      <path d="M192 432 c40 -20 85 -10 110 15 c-38 -12 -75 -14 -110 -11z"/>
-      <path d="M192 432 c-10 -40 10 -70 40 -85 c-18 30 -30 55 -36 85z"/>
-      <path d="M192 432 c-30 -30 -70 -35 -95 -25 c35 2 66 10 95 25z"/>
-      <path d="M1040 650 C1045 590 1052 540 1072 485 L1077 487 C1060 540 1055 590 1054 650Z"/>
-      <path d="M1074 487 c-35 -8 -68 8 -85 34 c30 -15 58 -22 85 -30z"/>
-      <path d="M1074 487 c34 -16 72 -8 92 12 c-32 -10 -62 -12 -92 -9z"/>
-      <path d="M1074 487 c-6 -34 8 -58 34 -70 c-15 25 -25 46 -30 70z"/>
-    </g>
-  </svg>
+  <svg class="scene" viewBox="0 0 1200 800" aria-hidden="true"></svg>
   <div class="wrap">
     <div class="eyebrow">Kula · Relax · Celebrate</div>
-    <h1>Kunduchi's home of good food and great nights</h1>
-    <p>Grilled platters, cold drinks, live music and the big match on screen. Bring the family by day, bring the crew on Saturday night.</p>
+    <h1 data-sw="Nyumbani kwa chakula kizuri na usiku wa raha Kunduchi">Kunduchi's home of good food and great nights</h1>
+    <p data-sw="Sinia za nyama choma, vinywaji baridi, muziki wa live na mechi kubwa kwenye skrini. Njoo na familia mchana, njoo na washkaji Jumamosi usiku.">Grilled platters, cold drinks, live music and the big match on screen. Bring the family by day, bring the crew on Saturday night.</p>
     <div class="ctas">
-      <a class="btn" href="https://wa.me/255716822841" target="_blank" rel="noopener">Reserve a table</a>
-      <a class="btn ghost" href="#menu">See the menu</a>
+      <a class="btn" href="https://wa.me/255716822841" target="_blank" rel="noopener" data-sw="Weka meza">Reserve a table</a>
+      <a class="btn ghost" href="#menu" data-sw="Tazama menyu">See the menu</a>
     </div>
   </div>
 </header>
 
-<!-- Featured event, pulled from their latest Instagram poster -->
 <section style="padding:0">
   <div class="wrap">
     <div style="margin-top:-40px;position:relative;background:var(--ink);color:#fff;border-radius:24px;padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
       <div>
-        <div class="kicker">Next big night · Jumamosi 05 Dec 2026</div>
+        <div class="kicker" data-sw="Usiku mkubwa ujao · Jumamosi 05 Des 2026">Next big night · Saturday 05 Dec 2026</div>
         <h3 style="font-size:1.6rem;margin-top:6px">Dar Night Live BBQ na Msondo Ngoma</h3>
-        <p style="color:#cbd5d7;font-size:.95rem">Live band, BBQ and the whole of Dar on one beach. Book your table early.</p>
+        <p style="color:#cbd5d7;font-size:.95rem" data-sw="Bendi ya live, BBQ na Dar nzima mahali pamoja. Weka meza yako mapema.">Live band, BBQ and the whole of Dar in one place. Book your table early.</p>
       </div>
-      <a class="btn" href="https://wa.me/255716822841" target="_blank" rel="noopener">Book a table</a>
+      <a class="btn" href="https://wa.me/255716822841" target="_blank" rel="noopener" data-sw="Weka meza">Book a table</a>
     </div>
   </div>
 </section>
@@ -182,32 +176,32 @@
 <section>
   <div class="wrap">
     <div class="kicker">Karibu</div>
-    <h2>One place for dining, drinks and celebrations</h2>
-    <p class="lead">Kunduchi View Resort is where families come for a long lunch, friends meet for a Saturday BBQ and the whole neighbourhood turns up for match night.</p>
+    <h2 data-sw="Sehemu moja ya chakula, vinywaji na sherehe">One place for dining, drinks and celebrations</h2>
+    <p class="lead" data-sw="Kunduchi View Resort ndipo familia huja kwa chakula cha mchana cha taratibu, marafiki hukutana kwa BBQ ya Jumamosi, na mtaa mzima hujitokeza siku ya mechi.">Kunduchi View Resort is where families come for a long lunch, friends meet for a Saturday BBQ and the whole neighbourhood turns up for match night.</p>
     <div class="stats">
-      <div class="stat"><b>4,500+</b><span>Followers on Instagram</span></div>
-      <div class="stat"><b>Every Sat</b><span>Live BBQ night</span></div>
-      <div class="stat"><b>Live ⚽</b><span>Big matches on screen</span></div>
-      <div class="stat"><b>Events</b><span>Birthdays &amp; parties</span></div>
+      <div class="stat"><b>4,500+</b><span data-sw="Wafuasi Instagram">Followers on Instagram</span></div>
+      <div class="stat"><b data-sw="Kila Jumamosi">Every Sat</b><span data-sw="Usiku wa BBQ live">Live BBQ night</span></div>
+      <div class="stat"><b>Live ⚽</b><span data-sw="Mechi kubwa kwenye skrini">Big matches on screen</span></div>
+      <div class="stat"><b data-sw="Sherehe">Events</b><span data-sw="Birthday na party">Birthdays &amp; parties</span></div>
     </div>
   </div>
 </section>
 
 <section id="menu" style="padding-top:0">
   <div class="wrap">
-    <div class="kicker">Menu</div>
-    <h2>Platters made for sharing</h2>
-    <p class="lead">Generous trays, fresh off the grill. Ask on WhatsApp for today's full menu.</p>
+    <div class="kicker" data-sw="Menyu">Menu</div>
+    <h2 data-sw="Sinia za kula pamoja">Platters made for sharing</h2>
+    <p class="lead" data-sw="Sinia za kushiba, moto kutoka jikoni. Uliza WhatsApp kwa menyu kamili ya leo.">Generous trays, fresh off the grill. Ask on WhatsApp for today's full menu.</p>
     <div class="grid3">
-      <div class="card"><div class="img ph-kisinia"><span class="tag">Signature</span></div>
-        <div class="body"><h3>State House Kisinia</h3><p>The big one: a full tray of grilled meats, sides and salads for the whole table.</p>
-        <div class="price"><span>From</span><b>TZS [000,000]</b></div></div></div>
-      <div class="card"><div class="img ph-grill"><span class="tag">Grill</span></div>
-        <div class="body"><h3>Mixed grill platter</h3><p>Nyama choma, chicken and sausages with kachumbari, lemon and chips.</p>
-        <div class="price"><span>From</span><b>TZS [00,000]</b></div></div></div>
-      <div class="card"><div class="img ph-plates"><span class="tag">Bites</span></div>
-        <div class="body"><h3>Visinia &amp; small plates</h3><p>Quick bites for match night or a light lunch with friends.</p>
-        <div class="price"><span>From</span><b>TZS [00,000]</b></div></div></div>
+      <div class="card"><div class="img ph-kisinia"><span class="tag" data-sw="Maalum">Signature</span></div>
+        <div class="body"><h3>State House Kisinia</h3><p data-sw="Sinia kubwa: nyama choma za aina mbalimbali, vitoweo na saladi kwa meza nzima.">The big one: a full tray of grilled meats, sides and salads for the whole table.</p>
+        <div class="price"><span data-sw="Kuanzia">From</span><b>TZS [000,000]</b></div></div></div>
+      <div class="card"><div class="img ph-grill"><span class="tag" data-sw="Choma">Grill</span></div>
+        <div class="body"><h3 data-sw="Sinia ya nyama mchanganyiko">Mixed grill platter</h3><p data-sw="Nyama choma, kuku na soseji pamoja na kachumbari, limau na chipsi.">Nyama choma, chicken and sausages with kachumbari, lemon and chips.</p>
+        <div class="price"><span data-sw="Kuanzia">From</span><b>TZS [00,000]</b></div></div></div>
+      <div class="card"><div class="img ph-plates"><span class="tag" data-sw="Vitafunio">Bites</span></div>
+        <div class="body"><h3 data-sw="Visinia na vitafunio">Visinia &amp; small plates</h3><p data-sw="Vitafunio vya haraka kwa siku ya mechi au chakula chepesi na marafiki.">Quick bites for match night or a light lunch with friends.</p>
+        <div class="price"><span data-sw="Kuanzia">From</span><b>TZS [00,000]</b></div></div></div>
     </div>
   </div>
 </section>
@@ -215,13 +209,13 @@
 <section id="bar" class="dark-band">
   <div class="wrap split">
     <div>
-      <div class="kicker">Bar &amp; Live</div>
-      <h2>Cold drinks, live music, Mechi Live</h2>
-      <p class="lead">The bar is where the weekend starts, and where every big goal gets celebrated.</p>
+      <div class="kicker" data-sw="Baa &amp; Live">Bar &amp; Live</div>
+      <h2 data-sw="Vinywaji baridi, muziki wa live, Mechi Live">Cold drinks, live music, Mechi Live</h2>
+      <p class="lead" data-sw="Baa ndipo wikendi inapoanzia, na kila goli kubwa linashangiliwa.">The bar is where the weekend starts, and where every big goal gets celebrated.</p>
       <ul class="feature-list">
-        <li><span class="dot">🍹</span><div><b>Full bar</b><br><span style="color:#cfe6ea">Cocktails, wine, beers and fresh juices.</span></div></li>
-        <li><span class="dot">⚽</span><div><b>Mechi Live</b><br><span style="color:#cfe6ea">Premier League and big matches on the screen.</span></div></li>
-        <li><span class="dot">🎶</span><div><b>Live bands</b><br><span style="color:#cfe6ea">Saturday nights with live music and BBQ.</span></div></li>
+        <li><span class="dot">🍹</span><div><b data-sw="Baa kamili">Full bar</b><br><span style="color:#cfe6ea" data-sw="Cocktails, mvinyo, bia na juisi fresh.">Cocktails, wine, beers and fresh juices.</span></div></li>
+        <li><span class="dot">⚽</span><div><b>Mechi Live</b><br><span style="color:#cfe6ea" data-sw="Premier League na mechi kubwa kwenye skrini.">Premier League and big matches on the screen.</span></div></li>
+        <li><span class="dot">🎶</span><div><b data-sw="Bendi za live">Live bands</b><br><span style="color:#cfe6ea" data-sw="Jumamosi usiku na muziki wa live na BBQ.">Saturday nights with live music and BBQ.</span></div></li>
       </ul>
     </div>
     <div class="art ph-bar" aria-hidden="true"></div>
@@ -232,28 +226,28 @@
   <div class="wrap split">
     <div class="art ph-party" aria-hidden="true"></div>
     <div>
-      <div class="kicker">Events</div>
-      <h2>Celebrate it at Kunduchi View</h2>
-      <p class="lead">Kids' birthdays, family get-togethers, office parties and private nights. Tell us the date and the number of guests, and we'll handle the food, drinks and setup.</p>
+      <div class="kicker" data-sw="Matukio">Events</div>
+      <h2 data-sw="Sherehekea Kunduchi View">Celebrate it at Kunduchi View</h2>
+      <p class="lead" data-sw="Birthday za watoto, mikusanyiko ya familia, party za ofisi na sherehe binafsi. Tuambie tarehe na idadi ya wageni, sisi tutashughulikia chakula, vinywaji na maandalizi.">Kids' birthdays, family get-togethers, office parties and private nights. Tell us the date and the number of guests, and we'll handle the food, drinks and setup.</p>
       <ul class="feature-list" style="color:var(--muted)">
-        <li><span class="dot" style="background:var(--sand-2)">🎂</span><div>Kids' birthday parties</div></li>
-        <li><span class="dot" style="background:var(--sand-2)">🥂</span><div>Private and corporate parties</div></li>
-        <li><span class="dot" style="background:var(--sand-2)">👨‍👩‍👧</span><div>Family lunches and gatherings</div></li>
+        <li><span class="dot" style="background:var(--sand-2)">🎂</span><div data-sw="Birthday za watoto">Kids' birthday parties</div></li>
+        <li><span class="dot" style="background:var(--sand-2)">🥂</span><div data-sw="Party binafsi na za makampuni">Private and corporate parties</div></li>
+        <li><span class="dot" style="background:var(--sand-2)">👨‍👩‍👧</span><div data-sw="Chakula cha familia na mikusanyiko">Family lunches and gatherings</div></li>
       </ul>
-      <p style="margin-top:24px"><a class="btn dark" href="https://wa.me/255716822841" target="_blank" rel="noopener">Ask about an event</a></p>
+      <p style="margin-top:24px"><a class="btn dark" href="https://wa.me/255716822841" target="_blank" rel="noopener" data-sw="Uliza kuhusu tukio">Ask about an event</a></p>
     </div>
   </div>
 </section>
 
 <section id="weekly" style="background:var(--sand-2)">
   <div class="wrap">
-    <div class="kicker">This week</div>
-    <h2>What's on at Kunduchi View</h2>
+    <div class="kicker" data-sw="Wiki hii">This week</div>
+    <h2 data-sw="Kinachoendelea Kunduchi View">What's on at Kunduchi View</h2>
     <div class="exp">
-      <div><span class="ic">🔥</span><h3>Saturday Live BBQ</h3><p>The weekly favourite: grill, music and good company.</p></div>
-      <div><span class="ic">⚽</span><h3>Match nights</h3><p>Big games live, with drinks and bites.</p></div>
-      <div><span class="ic">🍽</span><h3>Family lunch</h3><p>Relaxed weekend lunches for all ages.</p></div>
-      <div><span class="ic">🎉</span><h3>Private bookings</h3><p>Reserve your space for any celebration.</p></div>
+      <div><span class="ic">🔥</span><h3 data-sw="BBQ Live ya Jumamosi">Saturday Live BBQ</h3><p data-sw="Kipenzi cha kila wiki: choma, muziki na kampani nzuri.">The weekly favourite: grill, music and good company.</p></div>
+      <div><span class="ic">⚽</span><h3 data-sw="Usiku wa mechi">Match nights</h3><p data-sw="Mechi kubwa live, pamoja na vinywaji na vitafunio.">Big games live, with drinks and bites.</p></div>
+      <div><span class="ic">🍽</span><h3 data-sw="Chakula cha familia">Family lunch</h3><p data-sw="Chakula cha mchana cha wikendi kwa rika zote.">Relaxed weekend lunches for all ages.</p></div>
+      <div><span class="ic">🎉</span><h3 data-sw="Booking binafsi">Private bookings</h3><p data-sw="Weka nafasi yako kwa sherehe yoyote.">Reserve your space for any celebration.</p></div>
     </div>
   </div>
 </section>
@@ -262,18 +256,18 @@
   <div class="wrap">
     <div class="book">
       <div>
-        <div class="kicker">Visit us</div>
-        <h2>Book a table or an event</h2>
-        <p class="lead">Send your details and we'll confirm on WhatsApp.</p>
-        <p style="margin-top:20px">📞 0716 822 841<br>📸 @kunduchiview_resort<br>📍 Kunduchi, near the Petro Africa oil station, Dar es Salaam</p>
+        <div class="kicker" data-sw="Tutembelee">Visit us</div>
+        <h2 data-sw="Weka meza au tukio">Book a table or an event</h2>
+        <p class="lead" data-sw="Tuma maelezo yako, tutakuthibitishia kwa WhatsApp.">Send your details and we'll confirm on WhatsApp.</p>
+        <p style="margin-top:20px">📞 0716 822 841<br>📸 @kunduchiview_resort<br>📍 <span data-sw="Kunduchi, karibu na kituo cha mafuta Petro Africa, Dar es Salaam">Kunduchi, near the Petro Africa oil station, Dar es Salaam</span></p>
       </div>
-      <form onsubmit="event.preventDefault();var f=this.elements;var msg='Hi Kunduchi View! Booking request: '+f.kind.value+' on '+(f.date.value||'[date]')+' for '+f.guests.value+' guests. Name: '+(f.name.value||'')+'. '+(f.msg.value||'');window.open('https://wa.me/255716822841?text='+encodeURIComponent(msg),'_blank');">
-        <div><label>Date</label><input name="date" type="date"></div>
-        <div><label>Guests</label><select name="guests"><option>2</option><option>4</option><option>6</option><option>10</option><option>20+</option></select></div>
-        <div class="full"><label>I'm booking</label><select name="kind"><option>A table</option><option>Saturday Live BBQ</option><option>A birthday party</option><option>A private / office event</option></select></div>
-        <div class="full"><label>Your name</label><input name="name" type="text" placeholder="Full name"></div>
-        <div class="full"><label>Message</label><textarea name="msg" rows="3" placeholder="Anything we should know?"></textarea></div>
-        <div class="full"><button class="btn" type="submit">Send on WhatsApp</button><p class="note">Opens WhatsApp with your request ready to send.</p></div>
+      <form id="bk">
+        <div><label data-sw="Tarehe">Date</label><input name="date" type="date"></div>
+        <div><label data-sw="Wageni">Guests</label><select name="guests"><option>2</option><option>4</option><option>6</option><option>10</option><option>20+</option></select></div>
+        <div class="full"><label data-sw="Ninaweka nafasi ya">I'm booking</label><select name="kind"><option data-sw="Meza">A table</option><option data-sw="BBQ Live ya Jumamosi">Saturday Live BBQ</option><option data-sw="Birthday party">A birthday party</option><option data-sw="Tukio binafsi / la ofisi">A private / office event</option></select></div>
+        <div class="full"><label data-sw="Jina lako">Your name</label><input name="name" type="text" placeholder="Full name" data-sw-ph="Jina kamili"></div>
+        <div class="full"><label data-sw="Ujumbe">Message</label><textarea name="msg" rows="3" placeholder="Anything we should know?" data-sw-ph="Kuna kitu tunachopaswa kujua?"></textarea></div>
+        <div class="full"><button class="btn" type="submit" data-sw="Tuma kwa WhatsApp">Send on WhatsApp</button><p class="note" data-sw="Inafungua WhatsApp ikiwa na ombi lako tayari kutumwa.">Opens WhatsApp with your request ready to send.</p></div>
       </form>
     </div>
   </div>
@@ -282,14 +276,45 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h4>Kunduchi View Resort</h4><p>Dining · Bar · Events · Resort<br>Kula · Relax · Celebrate</p></div>
-      <div><h4>Visit</h4><p>Kunduchi, near the Petro Africa oil station<br>Dar es Salaam</p></div>
-      <div><h4>Follow</h4><p><a href="https://www.instagram.com/kunduchiview_resort/" target="_blank" rel="noopener">@kunduchiview_resort</a><br>WhatsApp 0716 822 841</p></div>
+      <div><h4>Kunduchi View Resort</h4><p><span data-sw="Chakula · Baa · Matukio · Resort">Dining · Bar · Events · Resort</span><br>Kula · Relax · Celebrate</p></div>
+      <div><h4 data-sw="Tutembelee">Visit</h4><p><span data-sw="Kunduchi, karibu na kituo cha mafuta Petro Africa">Kunduchi, near the Petro Africa oil station</span><br>Dar es Salaam</p></div>
+      <div><h4 data-sw="Tufuate">Follow</h4><p><a href="https://www.instagram.com/kunduchiview_resort/" target="_blank" rel="noopener">@kunduchiview_resort</a><br>WhatsApp 0716 822 841</p></div>
     </div>
-    <div class="credit"><span>Concept design by Radken Consolidated. Photos from @kunduchiview_resort; prices are placeholders.</span><span>Not the official site of Kunduchi View Resort</span></div>
+    <div class="credit"><span data-sw="Muundo wa pendekezo na Radken Consolidated. Picha kutoka @kunduchiview_resort; bei ni za mfano.">Concept design by Radken Consolidated. Photos from @kunduchiview_resort; prices are placeholders.</span><span data-sw="Si tovuti rasmi ya Kunduchi View Resort">Not the official site of Kunduchi View Resort</span></div>
   </div>
 </footer>
 
 <a class="wa" href="https://wa.me/255716822841" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+(function(){
+  var cur='en';
+  function setLang(l){
+    cur=l; document.documentElement.lang=l;
+    document.querySelectorAll('[data-sw]').forEach(function(e){
+      if(e.dataset.en===undefined) e.dataset.en=e.innerHTML;
+      e.innerHTML = l==='sw' ? e.dataset.sw : e.dataset.en;
+    });
+    document.querySelectorAll('[data-sw-ph]').forEach(function(e){
+      if(e.dataset.enPh===undefined) e.dataset.enPh=e.placeholder;
+      e.placeholder = l==='sw' ? e.dataset.swPh : e.dataset.enPh;
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){ b.classList.toggle('on', b.dataset.l===l); });
+    try{ localStorage.setItem('kv-lang', l); }catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.l); }); });
+  var saved=null; try{ saved=localStorage.getItem('kv-lang'); }catch(e){}
+  setLang(saved==='sw'||saved==='en' ? saved : 'en');
+
+  document.getElementById('bk').addEventListener('submit', function(ev){
+    ev.preventDefault(); var f=this.elements;
+    var kind=f.kind.options[f.kind.selectedIndex].text;
+    var msg = cur==='sw'
+      ? 'Habari Kunduchi View! Naomba nafasi: '+kind+', tarehe '+(f.date.value||'[tarehe]')+', wageni '+f.guests.value+'. Jina: '+(f.name.value||'')+'. '+(f.msg.value||'')
+      : 'Hi Kunduchi View! Booking request: '+kind+' on '+(f.date.value||'[date]')+' for '+f.guests.value+' guests. Name: '+(f.name.value||'')+'. '+(f.msg.value||'');
+    window.open('https://wa.me/255716822841?text='+encodeURIComponent(msg),'_blank');
+  });
+})();
+</script>
 </body>
 </html>
