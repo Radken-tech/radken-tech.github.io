@@ -238,7 +238,7 @@ const GUIDE={
  <div class="sec"><h3>Money</h3><ul><li>Prices are in Tanzanian shillings (TZS). Carry some cash for small shops, bajaji and street food.</li><li>Mobile money is everywhere: M-Pesa, Airtel Money, Mixx by Yas and HaloPesa. Many places show a "Lipa" number to pay to.</li><li>Cards work in hotels, malls and bigger restaurants. ATMs are easy to find in town.</li></ul></div>
  <div class="sec"><h3>SIM card</h3><ul><li>Buy a tourist SIM at the airport or an official shop. Bring your passport: SIM registration needs ID and fingerprints.</li><li>A local SIM lets you use mobile money and call or WhatsApp businesses cheaply.</li></ul></div>
  <div class="sec"><h3>Getting around</h3><ul><li>Ride-hailing apps such as Bolt and Uber work in Dar.</li><li>Bajaji (three-wheelers) are great for short trips. Agree the fare first.</li><li>Bodaboda motorbikes are fast but riskier. Always wear a helmet.</li><li>DART rapid buses run along the main roads into the city centre.</li></ul></div>
- <div class="sec"><h3>Stay safe</h3><ul><li>Emergency number: <b>112</b>.</li><li>Keep phones out of sight in crowds and on the roadside.</li><li>Drink bottled water and use sunscreen. Dar is hot and humid.</li></ul></div>
+ <div class="sec"><h3>Stay safe</h3><ul><li>Emergency number: <b>112</b>.</li><li>Keep phones out of sight in crowds and on the roadside.</li><li>Drink bottled water and use sunscreen. June–July is Dar's cooler dry season, but days are still warm and sunny.</li></ul></div>
  <div class="sec"><h3>Useful Swahili</h3><div class="phr"><b>Karibu</b><span>Welcome</span><b>Asante (sana)</b><span>Thank you (very much)</span><b>Habari?</b><span>How are you?</span><b>Nzuri</b><span>Good / fine</span><b>Bei gani?</b><span>How much?</span><b>Pole pole</b><span>Slowly, take it easy</span><b>Goli!</b><span>Goal!</span></div></div>`,
  sw:`<h2>Siku yako ya kwanza Dar</h2>
  <div class="sec"><h3>Pesa</h3><ul><li>Bei ziko kwa shilingi za Tanzania (TZS). Beba taslimu kidogo kwa maduka madogo, bajaji na vyakula vya mtaani.</li><li>Pesa kwa simu inapatikana kila mahali: M-Pesa, Airtel Money, Mixx by Yas na HaloPesa.</li><li>Kadi zinatumika hotelini, kwenye maduka makubwa na migahawa mikubwa.</li></ul></div>
@@ -402,8 +402,8 @@ const SIGHTS=[
  {k:"ug",n:"Kampala city sights",r:"Kampala",g:"In the city",day:1,
   en:"Royal tombs, shrines, a huge mosque and lively markets.",
   sw:"Makaburi ya kifalme, maeneo ya ibada, msikiti mkubwa na masoko.",
-  doE:["Kasubi Tombs (UNESCO, under restoration)","Uganda Museum","Uganda National Mosque minaret view","Owino market"],
-  doS:["Makaburi ya Kasubi (UNESCO, yanakarabatiwa)","Makumbusho ya Uganda","Mtazamo kutoka mnara wa msikiti","Soko la Owino"]},
+  doE:["Kasubi Tombs (UNESCO)","Uganda Museum","Uganda National Mosque minaret view","Owino market"],
+  doS:["Makaburi ya Kasubi (UNESCO)","Makumbusho ya Uganda","Mtazamo kutoka mnara wa msikiti","Soko la Owino"]},
  {k:"ug",n:"Hoima & Lake Albert",r:"Hoima",g:"~4 h from Kampala",
   en:"Uganda's second AFCON host city, near Lake Albert and the old Bunyoro kingdom.",
   sw:"Mji wa pili wa AFCON Uganda, karibu na Ziwa Albert na ufalme wa Bunyoro.",
@@ -470,10 +470,10 @@ const SIGHTS=[
   doE:["Full summit climb (book well ahead)","Day hike to Mandara hut","Coffee farm tour in Moshi","Materuni waterfalls"],
   doS:["Kupanda hadi kileleni (weka nafasi mapema)","Matembezi hadi Mandara","Ziara ya shamba la kahawa Moshi","Maporomoko ya Materuni"]},
  {k:"tz",n:"Mafia Island",r:"Pwani",g:"~45 min flight from Dar",
-  en:"Quiet island marine park, famous for diving and seasonal whale sharks.",
+  en:"Quiet island marine park, famous for diving, and for whale sharks from about October to March (outside the AFCON dates).",
   sw:"Kisiwa tulivu chenye hifadhi ya bahari, maarufu kwa kuzamia na papa nyangumi.",
-  doE:["Scuba diving and snorkelling","Swim with whale sharks (in season)","Chole Island ruins"],
-  doS:["Kuzamia baharini","Kuogelea na papa nyangumi (msimu wake)","Magofu ya kisiwa cha Chole"]},
+  doE:["Scuba diving and snorkelling","Whale sharks (Oct–Mar only)","Chole Island ruins"],
+  doS:["Kuzamia baharini","Papa nyangumi (Okt–Machi tu)","Magofu ya kisiwa cha Chole"]},
 
  {k:"ke",n:"Nairobi National Park",r:"Nairobi",g:"~30 min from the city centre",day:1,
   en:"A real safari park with the city skyline behind it: lions, rhinos, giraffes and buffalo.",
@@ -625,11 +625,11 @@ const CG={
   sec("Usalama",["Namba za dharura: <b>999</b> au <b>112</b>.","Kiswahili kinaeleweka, lakini Kiluganda ndiyo lugha ya mtaani."])}
 };
 const STAD={
- dar:{n:"Benjamin Mkapa Stadium",en:"Temeke, about 8 km south of the city centre.",sw:"Temeke, takriban km 8 kusini mwa katikati ya jiji.",tipE:"Roads around Temeke fill up hours before kick-off.",tipS:"Barabara za Temeke hujaa saa kadhaa kabla ya mechi."},
- zan:{n:"New Amaan Complex",en:"Zanzibar's main stadium, a short drive from Stone Town. A new stadium at Fumba is also on the hosts' venue list.",sw:"Uwanja mkuu wa Zanzibar, karibu na Mji Mkongwe. Uwanja mpya wa Fumba pia uko kwenye orodha.",tipE:"Stone Town lanes are narrow: walk or take a taxi to the main road.",tipS:"Vichochoro vya Mji Mkongwe ni vyembamba: tembea au chukua teksi."},
- aru:{n:"Samia Suluhu Hassan Stadium",en:"Arusha's new stadium, built for the tournament.",sw:"Uwanja mpya wa Arusha, uliojengwa kwa ajili ya mashindano.",tipE:"Evenings get cold: bring a jacket for night matches.",tipS:"Jioni kuna baridi: beba koti kwa mechi za usiku."},
- nbo:{n:"Talanta Stadium & Kasarani",en:"Nairobi has two venues: the new 60,000-seat Raila Odinga International Stadium (Talanta) on Ngong Road, and Moi International Sports Centre, Kasarani.",sw:"Nairobi ina viwanja viwili: Talanta (viti 60,000) barabara ya Ngong, na Kasarani.",tipE:"Check which venue your match is at: they're on opposite sides of the city.",tipS:"Hakikisha mechi yako iko uwanja upi: viko pande tofauti za jiji."},
- kla:{n:"Mandela National Stadium",en:"Namboole, on the eastern edge of Kampala. Uganda's second venue is Hoima City Stadium, about 4 hours' drive west.",sw:"Namboole, mashariki mwa Kampala. Uwanja wa pili ni Hoima, takriban saa 4 magharibi.",tipE:"The Jinja road gets jammed on match days: leave early.",tipS:"Barabara ya Jinja hujaa siku za mechi: toka mapema."}
+ dar:{n:"Benjamin Mkapa Stadium",en:"About 60,000 seats, in Temeke, roughly 8 km south of the city centre.",sw:"Viti takriban 60,000, Temeke, takriban km 8 kusini mwa katikati ya jiji.",tipE:"Roads around Temeke fill up hours before kick-off.",tipS:"Barabara za Temeke hujaa saa kadhaa kabla ya mechi."},
+ zan:{n:"New Amaan Complex",en:"Zanzibar's main stadium (about 15,000 seats), a short drive from Stone Town. A new stadium at Fumba (about 32,000 seats) is also on the hosts' venue list.",sw:"Uwanja mkuu wa Zanzibar, karibu na Mji Mkongwe. Uwanja mpya wa Fumba pia uko kwenye orodha.",tipE:"Stone Town lanes are narrow: walk or take a taxi to the main road.",tipS:"Vichochoro vya Mji Mkongwe ni vyembamba: tembea au chukua teksi."},
+ aru:{n:"Samia Suluhu Hassan Stadium",en:"Arusha's new stadium, about 30,000 seats, built for the tournament.",sw:"Uwanja mpya wa Arusha wenye viti takriban 30,000, uliojengwa kwa ajili ya mashindano.",tipE:"Evenings get cold: bring a jacket for night matches.",tipS:"Jioni kuna baridi: beba koti kwa mechi za usiku."},
+ nbo:{n:"Talanta Stadium & Kasarani",en:"Nairobi has two venues: the new 60,000-seat Raila Odinga International Stadium (Talanta) on Ngong Road, and Moi International Sports Centre, Kasarani (about 60,000 after renovation).",sw:"Nairobi ina viwanja viwili: Talanta (viti 60,000) barabara ya Ngong, na Kasarani.",tipE:"Check which venue your match is at: they're on opposite sides of the city.",tipS:"Hakikisha mechi yako iko uwanja upi: viko pande tofauti za jiji."},
+ kla:{n:"Mandela National Stadium",en:"About 45,000 seats after renovation, at Namboole on the eastern edge of Kampala. Uganda's second venue is Hoima City Stadium, about 4 hours' drive west.",sw:"Namboole, mashariki mwa Kampala. Uwanja wa pili ni Hoima, takriban saa 4 magharibi.",tipE:"The Jinja road gets jammed on match days: leave early.",tipS:"Barabara ya Jinja hujaa siku za mechi: toka mapema."}
 };
 function render(){
   chrome();
