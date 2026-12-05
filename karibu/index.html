@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="description" content="Karibu AFCON by Radken Consolidated: a free English and Swahili visitor guide for AFCON 2027 fans in Tanzania, Kenya and Uganda. Places to stay, eat and watch matches, attractions, things to do and local tips.">
-<meta property="og:title" content="Karibu AFCON (sample) · Radken Consolidated">
+<meta property="og:title" content="Karibu AFCON · Radken Consolidated">
 <meta property="og:description" content="Your East Africa visitor guide for AFCON 2027, brought to you by Radken Consolidated.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Karibu AFCON · Radken Consolidated</title>
@@ -139,7 +139,6 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding-block:8px}
 </style>
 </head>
 <body>
-<div class="samplebar" id="samplebar">Sample preview by Radken Consolidated · listings are examples, not real businesses</div>
 <header>
   <div class="wrap">
     <div class="top">
@@ -191,49 +190,8 @@ function countdown(){
 }
 setInterval(()=>{const c=document.getElementById("cd");if(c){const t=document.createElement("div");t.innerHTML=countdown();c.replaceWith(t.querySelector("#cd"))}},30000);
 const CITIES=[["dar","Dar es Salaam"],["zan","Zanzibar"],["aru","Arusha"],["nbo","Nairobi"],["kla","Kampala"]];
-/* Sample listings — invented businesses for the prototype */
-const L=[
- {c:"stay",n:"Msasani Bay Guesthouse",a:"Msasani",d:14,p:"from TZS 95,000 / night",f:1,t:["Breakfast","Sea view","M-Pesa","English"],x:"12 rooms, airport pickup on request, 10 min to Coco Beach."},
- {c:"stay",n:"Upanga Corner Rooms",a:"Upanga",d:8,p:"from TZS 60,000 / night",t:["Wi-Fi","M-Pesa","Card"],x:"Budget-friendly rooms near the city centre and DART bus stops."},
- {c:"stay",n:"Kigamboni Beach Lodge",a:"Kigamboni",d:11,p:"from TZS 120,000 / night",t:["Beach","Pool","Card"],x:"Across the ferry or the Nyerere Bridge. Quiet beach base for the tournament."},
- {c:"eat",n:"Mama Ntilie Kitchen",a:"Kariakoo",d:5,p:"meals from TZS 4,000",f:1,t:["Local food","Wali maharage","Cash","M-Pesa"],x:"Home-style Tanzanian lunches: rice, beans, mchicha and grilled fish."},
- {c:"eat",n:"Bahari Grill",a:"Masaki",d:15,p:"mains from TZS 25,000",t:["Seafood","Card","English"],x:"Grilled prawns and fish on the Msasani Peninsula, sunset terrace."},
- {c:"eat",n:"Mishkaki Corner",a:"Sinza",d:13,p:"skewers from TZS 2,000",t:["Street food","Late night","M-Pesa"],x:"Charcoal mishkaki, chips mayai and cold drinks until late."},
- {c:"watch",n:"Kick-Off Sports Lounge",a:"Mikocheni",d:14,p:"free entry on match days",f:1,t:["Big screens","Food","Card","M-Pesa"],x:"Six screens, outdoor terrace, booking for groups of 6+."},
- {c:"watch",n:"Temeke Fan Spot",a:"Temeke",d:2,p:"free entry",t:["Near stadium","Outdoor screen","Cash"],x:"Walking distance to the stadium — popular before and after kick-off."},
- {c:"tours",n:"Dar City & Bongoyo Day Trip",a:"Pickup from your hotel",d:null,p:"from TZS 110,000 / person",t:["Boat trip","English guide","Card"],x:"Fish market, Kariakoo, National Museum, then a boat to Bongoyo Island."},
- {c:"tours",n:"Zanzibar Ferry Day Package",a:"Kivukoni ferry terminal",d:null,p:"from TZS 230,000 / person",t:["Ferry tickets","Stone Town","Guide"],x:"Morning ferry, Stone Town walking tour, spice farm, evening return."},
- {c:"move",n:"Safari Wheels Driver Hire",a:"Citywide",d:null,p:"from TZS 80,000 / day",t:["Driver + car","Airport transfers","M-Pesa"],x:"Car with driver for match days and airport runs. Fixed prices agreed in advance."},
- {c:"move",n:"Bajaji Express",a:"Citywide",d:null,p:"short rides from TZS 3,000",t:["Bajaji","Quick trips","Cash"],x:"Three-wheeler rides around town — agree the fare before you go."},
- /* More sample listings for the other host cities (invented businesses) */
- {ci:"zan",c:"stay",n:"Forodhani View Inn",a:"Stone Town",d:null,p:"from TZS 110,000 / night",f:1,t:["Rooftop","Breakfast","Card","M-Pesa"],x:"Small inn in the old town, five minutes' walk from the Forodhani night market."},
- {ci:"zan",c:"stay",n:"Paje Kite House",a:"Paje",d:null,p:"from TZS 90,000 / night",t:["Beach","Kitesurfing","Wi-Fi"],x:"Simple beach rooms on the east coast, kite lessons next door."},
- {ci:"zan",c:"eat",n:"Darajani Pilau Spot",a:"Stone Town",d:null,p:"meals from TZS 6,000",t:["Zanzibari food","Pilau","Cash"],x:"Spiced pilau, biryani and urojo near Darajani market."},
- {ci:"zan",c:"watch",n:"Amaan Fan Terrace",a:"Mjini",d:null,p:"free entry",t:["Big screen","Food","M-Pesa"],x:"Rooftop screen with snacks and cold drinks on match days."},
- {ci:"zan",c:"tours",n:"Spice & Prison Island Day",a:"Pickup in Stone Town",d:null,p:"from TZS 95,000 / person",t:["Boat","Giant tortoises","Guide"],x:"Morning spice farm, afternoon boat to Changuu (Prison) Island."},
- {ci:"zan",c:"move",n:"Ferry Gate Transfers",a:"Port & airport",d:null,p:"from TZS 30,000 / trip",t:["Airport pickup","Ferry pickup","Cash"],x:"Meet-and-greet at the ferry terminal or airport, fixed prices."},
-
- {ci:"aru",c:"stay",n:"Meru Foothills Lodge",a:"Usa River",d:null,p:"from TZS 130,000 / night",f:1,t:["Garden","Breakfast","Card"],x:"Quiet lodge between Arusha and Kilimanjaro airport, good base for safaris."},
- {ci:"aru",c:"stay",n:"Clock Tower Rooms",a:"Arusha town",d:null,p:"from TZS 55,000 / night",t:["Budget","Wi-Fi","M-Pesa"],x:"Clean budget rooms in the town centre, walking distance to shops and buses."},
- {ci:"aru",c:"eat",n:"Nyama Choma Garden",a:"Njiro",d:null,p:"mains from TZS 15,000",t:["Grilled meat","Outdoor","Card","M-Pesa"],x:"Goat and beef nyama choma with ndizi and kachumbari."},
- {ci:"aru",c:"watch",n:"Summit Sports Bar",a:"Arusha town",d:null,p:"free entry",t:["Big screens","Food","Card"],x:"Four screens and a terrace, popular with safari guides after work."},
- {ci:"aru",c:"tours",n:"Tarangire Day Safari",a:"Pickup from your hotel",d:null,p:"from TZS 450,000 / person",t:["Game drive","Lunch","Guide"],x:"Early start, full day in Tarangire, back in Arusha by evening."},
- {ci:"aru",c:"move",n:"Kilimanjaro Shuttle Link",a:"Arusha ↔ JRO airport",d:null,p:"from TZS 25,000 / seat",t:["Shared shuttle","Airport","M-Pesa"],x:"Shared and private transfers between Arusha, Moshi and Kilimanjaro airport."},
-
- {ci:"nbo",c:"stay",n:"Westlands Urban Suites",a:"Westlands",d:null,p:"from KES 6,500 / night",f:1,t:["Wi-Fi","Breakfast","M-Pesa","Card"],x:"Serviced rooms near restaurants and nightlife."},
- {ci:"nbo",c:"stay",n:"Kilimani Backpackers",a:"Kilimani",d:null,p:"from KES 2,000 / night",t:["Budget","Dorms","M-Pesa"],x:"Dorms and private rooms, shared kitchen, friendly for groups of fans."},
- {ci:"nbo",c:"eat",n:"Mama Wanjiku's Kitchen",a:"CBD",d:null,p:"meals from KES 350",t:["Kenyan food","Ugali","M-Pesa"],x:"Ugali, sukuma wiki, beef stew and chapati at lunchtime."},
- {ci:"nbo",c:"watch",n:"Harambee Screens",a:"Kilimani",d:null,p:"free entry",f:1,t:["Big screens","Food","Card","M-Pesa"],x:"Garden bar with a giant screen and group tables."},
- {ci:"nbo",c:"tours",n:"Nairobi Park & Giraffe Morning",a:"Pickup from your hotel",d:null,p:"from KES 9,500 / person",t:["Game drive","Giraffe Centre","Guide"],x:"Sunrise game drive in Nairobi National Park, then the Giraffe Centre."},
- {ci:"nbo",c:"move",n:"Matatu Smart Rides",a:"Citywide",d:null,p:"from KES 1,500 / trip",t:["Driver","Airport","M-Pesa"],x:"Private car and van hire for groups and airport runs."},
-
- {ci:"kla",c:"stay",n:"Kololo Hill Guesthouse",a:"Kololo",d:null,p:"from UGX 180,000 / night",f:1,t:["Garden","Breakfast","Card","Mobile money"],x:"Leafy guesthouse close to embassies and restaurants."},
- {ci:"kla",c:"stay",n:"Ntinda Easy Rooms",a:"Ntinda",d:null,p:"from UGX 90,000 / night",t:["Budget","Wi-Fi","Mobile money"],x:"Simple rooms with easy access to the Northern Bypass."},
- {ci:"kla",c:"eat",n:"Rolex Junction",a:"Wandegeya",d:null,p:"from UGX 3,000",t:["Street food","Rolex","Cash"],x:"Uganda's famous rolex: chapati rolled with eggs and vegetables, made to order."},
- {ci:"kla",c:"watch",n:"Cranes Corner Sports Bar",a:"Kabalagala",d:null,p:"free entry",f:1,t:["Big screens","Food","Late night"],x:"Lively bar with screens on every wall and a pork joint next door."},
- {ci:"kla",c:"tours",n:"Jinja Nile Day Trip",a:"Pickup in Kampala",d:null,p:"from UGX 350,000 / person",t:["Source of the Nile","Boat","Guide"],x:"Drive to Jinja, boat to the source of the Nile, lunch by the river."},
- {ci:"kla",c:"move",n:"Boda Safe Rides",a:"Citywide",d:null,p:"from UGX 5,000 / ride",t:["Bodaboda","Helmets","Mobile money"],x:"Registered riders with spare helmets. Agree the fare before you go."}
-];
+/* Business listings: real businesses get added here as they sign up with Radken. */
+const L=[];
 let city="dar", ctry="tz", fxf="all", lang="en", tab="explore", cat="all", q="", open=new Set();
 try{const s=localStorage.getItem("karibu-lang"); if(s==="sw"||s==="en") lang=s}catch(e){}
 const $=id=>document.getElementById(id), t=k=>T[lang][k];
@@ -241,7 +199,6 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const ICON={explore:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',guide:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',match:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/>',see:'<path d="m3 20 6-11 4 6 3-4 5 9z"/><circle cx="17" cy="6" r="2"/>',biz:'<path d="M3 9 5 4h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'};
 function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,3200)}
 function chrome(){
-  $("samplebar").textContent=lang==="en"?"Sample preview by Radken Consolidated · listings are examples, not real businesses":"Mfano wa awali na Radken Consolidated · biashara zilizoorodheshwa ni za mfano";
   $("t-sub").textContent=t("sub"); $("rk-p").textContent=lang==="en"?"One trusted partner for your tech, design, people and growth, powered by smart systems, in Tanzania and Kenya.":"Mshirika mmoja unayemwamini kwa teknolojia, ubunifu, watu na ukuaji wa biashara yako, kwa mifumo janja, Tanzania na Kenya."; $("t-foot").textContent=t("foot");
   $("l-en").setAttribute("aria-pressed",lang==="en"); $("l-sw").setAttribute("aria-pressed",lang==="sw");
   document.documentElement.lang=lang;
@@ -253,22 +210,28 @@ function card(x){
   return `<article class="card${x.f?" feat":""}">
    ${x.f?`<span class="badge">${t("featured")}</span>`:""}
    <div class="row"><div style="min-width:0"><div class="name">${esc(x.n)}</div>
-   <div class="meta">${esc(x.a)}${x.d!=null?` · ~${x.d} km ${t("stadium")}`:""}</div></div>
-   <span class="sample">${t("sample")}</span></div>
+   <div class="meta">${esc(x.a)}${x.d!=null?` · ~${x.d} km ${t("stadium")}`:""}</div></div></div>
    <div class="price">${esc(x.p)}</div>
    <div class="tags">${x.t.map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
    ${o?`<div class="meta" style="color:var(--ink)">${esc(x.x)}</div>`:""}
-   <div class="acts"><button class="btn wa" data-wa="${i}">${t("chat")}</button>
+   <div class="acts">${x.w?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(x.w)}">${t("chat")}</a>`:""}
    <button class="btn ghost" data-more="${i}" aria-expanded="${o}">${o?t("less"):t("details")}</button></div></article>`;
+}
+function soon(){
+  const en=lang==="en", cn=CITIES.find(c=>c[0]===city)[1];
+  return `<div class="sec"><h3>${en?"Listings opening soon in "+cn:"Orodha ya biashara inakuja hivi karibuni "+cn}</h3>
+   <p>${en?"Hotels, restaurants, sports bars, tour operators and drivers will appear here as they join. Meanwhile, see the Attractions and Guide tabs to plan your trip.":"Hoteli, migahawa, baa, waendeshaji utalii na madereva wataonekana hapa wakijiunga. Kwa sasa, angalia Vivutio na Mwongozo kupanga safari yako."}</p>
+   <p class="meta">${en?"Own a business here? Be one of the first listed.":"Una biashara hapa? Kuwa miongoni mwa wa kwanza."}</p>
+   <div class="acts"><a class="btn sun" target="_blank" rel="noopener" href="https://wa.me/${RADKEN_WA}?text=${encodeURIComponent("Hi Radken, I'd like to list my business in "+cn+" on Karibu AFCON.")}">${en?"List your business":"Orodhesha biashara yako"}</a>
+   <button class="btn ghost" data-tab="see">${en?"See attractions":"Ona vivutio"}</button></div></div>`;
 }
 function explore(){
   const s=q.toLowerCase().trim();
   const items=L.filter(x=>(x.ci||"dar")===city&&(cat==="all"||x.c===cat)&&(!s||(x.n+" "+x.a+" "+x.t.join(" ")+" "+x.x).toLowerCase().includes(s)))
     .sort((a,b)=>(b.f||0)-(a.f||0));
-  return `${countdown()}<span class="byr"><svg class="rlogo" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="36" fill="#1F2A44"/><g stroke="#D4AF37" stroke-width="12" stroke-linecap="round" fill="none"><line x1="60" y1="40" x2="60" y2="160"/><line x1="60" y1="40" x2="120" y2="40"/><line x1="120" y1="40" x2="140" y2="75"/><line x1="140" y1="75" x2="120" y2="105"/><line x1="120" y1="105" x2="60" y2="105"/><line x1="100" y1="105" x2="145" y2="160"/></g><g fill="#1F2A44" stroke="#D4AF37" stroke-width="7"><circle cx="60" cy="40" r="13"/><circle cx="120" cy="40" r="11"/><circle cx="140" cy="75" r="13"/><circle cx="60" cy="105" r="11"/><circle cx="60" cy="160" r="13"/><circle cx="145" cy="160" r="13"/></g></svg>${lang==="en"?"Your East Africa visitor guide, brought to you by Radken Consolidated":"Mwongozo wako wa Afrika Mashariki, kutoka Radken Consolidated"}</span><div class="demo">${t("demo")}</div>
-  <input class="search" id="q" type="search" placeholder="${t("search")}" value="${esc(q)}" aria-label="${t("search")}">
+  return `${countdown()}<span class="byr"><svg class="rlogo" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="36" fill="#1F2A44"/><g stroke="#D4AF37" stroke-width="12" stroke-linecap="round" fill="none"><line x1="60" y1="40" x2="60" y2="160"/><line x1="60" y1="40" x2="120" y2="40"/><line x1="120" y1="40" x2="140" y2="75"/><line x1="140" y1="75" x2="120" y2="105"/><line x1="120" y1="105" x2="60" y2="105"/><line x1="100" y1="105" x2="145" y2="160"/></g><g fill="#1F2A44" stroke="#D4AF37" stroke-width="7"><circle cx="60" cy="40" r="13"/><circle cx="120" cy="40" r="11"/><circle cx="140" cy="75" r="13"/><circle cx="60" cy="105" r="11"/><circle cx="60" cy="160" r="13"/><circle cx="145" cy="160" r="13"/></g></svg>${lang==="en"?"Your East Africa visitor guide, brought to you by Radken Consolidated":"Mwongozo wako wa Afrika Mashariki, kutoka Radken Consolidated"}</span>${L.some(x=>(x.ci||"dar")===city)?`<input class="search" id="q" type="search" placeholder="${t("search")}" value="${esc(q)}" aria-label="${t("search")}">
   <div class="chips">${["all","stay","eat","watch","tours","move"].map(k=>`<button class="chip${cat===k?" on":""}" data-cat="${k}">${t(k)}</button>`).join("")}</div>
-  <div class="list" id="list">${items.length?items.map(card).join(""):`<div class="empty">${t("none")}</div>`}</div>`;
+  <div class="list" id="list">${items.length?items.map(card).join(""):`<div class="empty">${t("none")}</div>`}</div>`:soon()}`;
 }
 const GUIDE={
  en:`<h2>Your first day in Dar</h2>
@@ -314,13 +277,13 @@ function match(){
    <div class="fxl">${QUAL.map(fx).join("")}</div></div>
 
   <div class="sec"><h3>${en?"Match-day tips":"Ushauri siku ya mechi"}</h3><ul>${en?"<li>Leave early. "+S.tipE+"</li><li>Agree a pickup point with your driver before the match; phones get busy in crowds.</li><li>Carry water, a little cash and your ticket on your phone and on paper.</li>":"<li>"+S.tipS+"</li><li>Kubaliana na dereva mahali pa kukuchukua kabla ya mechi.</li><li>Beba maji, taslimu kidogo na tiketi yako kwenye simu na karatasi.</li>"}</ul></div>
-  <h3 id="wtw">${en?"Where to watch":"Mahali pa kuangalia"}</h3><div class="list">${w.map(card).join("")}</div>`;
+  <h3 id="wtw">${en?"Where to watch":"Mahali pa kuangalia"}</h3>${w.length?`<div class="list">${w.map(card).join("")}</div>`:`<p class="meta">${en?"Sports bars and fan spots will be listed here as they join.":"Baa na maeneo ya mashabiki wataorodheshwa hapa wakijiunga."}</p>`}`;
 }
 function biz(){
   const en=lang==="en";
   return `<div class="hero"><span class="k">${en?"For hotels, restaurants, bars & tour operators":"Kwa hoteli, migahawa, baa na waendeshaji utalii"}</span>
   <h2 style="color:inherit">${en?"Get in front of AFCON visitors":"Wafikie wageni wa AFCON"}</h2>
-  <span>${en?"Fans arriving in Dar will use this guide to choose where to stay, eat and watch. Be on it before they land.":"Mashabiki watakaofika Dar watatumia mwongozo huu kuchagua malazi, chakula na mahali pa kuangalia mechi."}</span></div>
+  <span>${en?"Fans arriving in East Africa will use this guide to choose where to stay, eat and watch. Be on it before they land.":"Mashabiki watakaofika Afrika Mashariki watatumia mwongozo huu kuchagua malazi, chakula na mahali pa kuangalia mechi."}</span></div>
   <div class="tiers">
    <div class="tier"><h3>${en?"Basic listing":"Orodha ya kawaida"}</h3><span class="p">${en?"Free":"Bure"}</span><span class="meta">${en?"Name, area, prices and WhatsApp button.":"Jina, eneo, bei na kitufe cha WhatsApp."}</span></div>
    <div class="tier"><h3>${en?"Featured":"Maalum"}</h3><span class="p">${en?"Price to be announced":"Bei itatangazwa"}</span><span class="meta">${en?"Top of your category, gold badge, photos.":"Juu ya kundi lako, alama ya dhahabu, picha."}</span></div>
