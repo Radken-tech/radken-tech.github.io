@@ -192,7 +192,7 @@ setInterval(()=>{const c=document.getElementById("cd");if(c){const t=document.cr
 const CITIES=[["dar","Dar es Salaam"],["zan","Zanzibar"],["aru","Arusha"],["nbo","Nairobi"],["kla","Kampala"]];
 /* Business listings: real businesses get added here as they sign up with Radken. */
 const L=[];
-let city="dar", ctry="all", fxf="all", lang="en", tab="explore", cat="all", q="", open=new Set();
+let city="dar", ctry="near", fxf="all", lang="en", tab="explore", cat="all", q="", open=new Set();
 try{const s=localStorage.getItem("karibu-lang"); if(s==="sw"||s==="en") lang=s}catch(e){}
 const $=id=>document.getElementById(id), t=k=>T[lang][k];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -322,7 +322,7 @@ const SIGHTS=[
   sw:"Hifadhi ndogo ya msitu, ziwa na miamba, maarufu kwa heroe na nyani.",
   doE:["Game drive","Treetop walkway","Canoeing (when water allows)","Mto wa Mbu village tour"],
   doS:["Safari kwa gari","Njia ya juu ya miti","Mtumbwi (maji yakiruhusu)","Ziara ya kijiji cha Mto wa Mbu"]},
- {k:"tz",n:"Nyerere National Park (Selous)",r:"South-east Tanzania",g:"~4–5 h from Dar, or fly",
+ {k:"tz",n:"Nyerere National Park (Selous)",r:"South-east Tanzania",g:"~5–7 h by road from Dar, or a short flight",
   en:"Africa's largest protected wilderness, with the Rufiji River running through it.",
   sw:"Eneo kubwa zaidi la hifadhi Afrika, mto Rufiji ukipita katikati.",
   doE:["Boat safari on the Rufiji","Game drives","Walking safari"],
@@ -402,13 +402,13 @@ const SIGHTS=[
  {k:"ug",n:"Kampala city sights",r:"Kampala",g:"In the city",day:1,
   en:"Royal tombs, shrines, a huge mosque and lively markets.",
   sw:"Makaburi ya kifalme, maeneo ya ibada, msikiti mkubwa na masoko.",
-  doE:["Kasubi Tombs (UNESCO)","Uganda Museum","Uganda National Mosque minaret view","Owino market"],
-  doS:["Makaburi ya Kasubi (UNESCO)","Makumbusho ya Uganda","Mtazamo kutoka mnara wa msikiti","Soko la Owino"]},
+  doE:["Kasubi Tombs (UNESCO, under restoration)","Uganda Museum","Uganda National Mosque minaret view","Owino market"],
+  doS:["Makaburi ya Kasubi (UNESCO, yanakarabatiwa)","Makumbusho ya Uganda","Mtazamo kutoka mnara wa msikiti","Soko la Owino"]},
  {k:"ug",n:"Hoima & Lake Albert",r:"Hoima",g:"~4 h from Kampala",
   en:"Uganda's second AFCON host city, near Lake Albert and the old Bunyoro kingdom.",
   sw:"Mji wa pili wa AFCON Uganda, karibu na Ziwa Albert na ufalme wa Bunyoro.",
-  doE:["Mparo Tombs","Lake Albert fishing villages","Budongo Forest chimps","Gateway to Murchison"],
-  doS:["Makaburi ya Mparo","Vijiji vya wavuvi Ziwa Albert","Sokwe msitu wa Budongo","Njia ya kwenda Murchison"]},
+  doE:["Mparo Tombs","Lake Albert fishing villages","Gateway to Murchison Falls & Budongo Forest"],
+  doS:["Makaburi ya Mparo","Vijiji vya wavuvi Ziwa Albert","Njia ya kwenda Murchison na msitu wa Budongo"]},
  {k:"ug",n:"Kibale National Park",r:"Fort Portal",g:"~5–6 h from Kampala",
   en:"The best place in East Africa to track chimpanzees.",
   sw:"Mahali bora Afrika Mashariki pa kufuatilia sokwe.",
@@ -505,7 +505,7 @@ const SIGHTS=[
   sw:"Hifadhi ya vifaru kando ya ziwa, yenye heroe na mara nyingine simba wanaopanda miti.",
   doE:["Rhino spotting","Baboon Cliff viewpoint","Makalia Falls"],
   doS:["Kuona vifaru","Mtazamo wa Baboon Cliff","Maporomoko ya Makalia"]},
- {k:"ke",n:"Mombasa & Diani Beach",r:"Coast",g:"~5–6 h by SGR train from Nairobi",
+ {k:"ke",n:"Mombasa & Diani Beach",r:"Coast",g:"~5 h by SGR train from Nairobi",
   en:"Fort Jesus and Old Town in Mombasa, then long white beaches at Diani to the south.",
   sw:"Fort Jesus na Mji wa Kale Mombasa, kisha fukwe ndefu nyeupe Diani.",
   doE:["Fort Jesus (UNESCO site)","Old Town walk","Kitesurfing and snorkelling at Diani","Colobus monkey conservation"],
@@ -519,8 +519,8 @@ const SIGHTS=[
  {k:"ug",n:"Source of the Nile, Jinja",r:"Jinja",g:"~2–3 h from Kampala",day:1,
   en:"Where the Nile leaves Lake Victoria. Uganda's adventure capital.",
   sw:"Mahali Mto Nile unapotoka Ziwa Victoria. Makao makuu ya michezo ya kusisimua Uganda.",
-  doE:["White-water rafting","Boat trip to the source","Kayaking and tubing","Bungee jump"],
-  doS:["Kuteleza mawimbi kwa mashua","Mashua hadi chanzo cha Nile","Kayak","Kuruka bungee"]},
+  doE:["White-water rafting","Boat trip to the source","Kayaking and tubing","Quad biking"],
+  doS:["Kuteleza mawimbi kwa mashua","Mashua hadi chanzo cha Nile","Kayak","Pikipiki za magurudumu manne"]},
  {k:"ug",n:"Entebbe & Lake Victoria",r:"Entebbe",g:"~45 min from Kampala",day:1,
   en:"Lakeside town near the airport with botanical gardens, a wildlife centre and island trips.",
   sw:"Mji wa kando ya ziwa karibu na uwanja wa ndege, wenye bustani, kituo cha wanyama na safari za visiwa.",
@@ -557,13 +557,22 @@ const SIGHTS=[
   doE:["Multi-day trek","Day hikes from the foothills","Bakonzo village visit"],
   doS:["Matembezi ya siku kadhaa","Matembezi ya siku moja","Kijiji cha Bakonzo"]}
 ];
+/* Which host city each attraction is best reached from (none = further afield, shown under its country) */
+const NEAR={
+ dar:["Dar es Salaam city sights","Bongoyo & Mbudya islands","Bagamoyo","Mikumi National Park","Mafia Island","Nyerere National Park (Selous)","Kilwa Kisiwani ruins"],
+ zan:["Stone Town, Zanzibar","Nungwi & Kendwa beaches","Jozani Forest"],
+ aru:["Serengeti National Park","Ngorongoro Crater","Mount Kilimanjaro","Tarangire National Park","Lake Manyara National Park"],
+ nbo:["Nairobi city sights","Nairobi National Park","Giraffe Centre & elephant orphanage","Lake Naivasha & Hell's Gate","Lake Nakuru National Park","Maasai Mara","Amboseli National Park","Ol Pejeta Conservancy","Mount Kenya"],
+ kla:["Kampala city sights","Entebbe & Lake Victoria","Source of the Nile, Jinja","Ziwa Rhino Sanctuary","Ssese Islands","Lake Mburo National Park","Murchison Falls National Park"]
+};
 function sights(){
   const en=lang==="en", C={tz:"Tanzania",ke:"Kenya",ug:"Uganda"};
-  const list=SIGHTS.filter(x=>ctry==="all"||x.k===ctry).sort((a,b)=>"tzkeug".indexOf(a.k)-"tzkeug".indexOf(b.k));
+  const cn=CITIES.find(c=>c[0]===city)[1], near=NEAR[city]||[];
+  const list=SIGHTS.filter(x=>ctry==="near"?near.includes(x.n):(ctry==="all"||x.k===ctry)).sort((a,b)=>"tzkeug".indexOf(a.k)-"tzkeug".indexOf(b.k));
   return `<div class="hero"><span class="k">${en?"Beyond the stadium":"Zaidi ya uwanja"}</span>
   <h2 style="color:inherit">${en?"See East Africa while you're here":"Tembelea Afrika Mashariki ukiwa hapa"}</h2>
   <span>${en?SIGHTS.length+" attractions and things to do across Tanzania, Kenya and Uganda.":"Vivutio "+SIGHTS.length+" na shughuli Tanzania, Kenya na Uganda."}</span></div>
-  <div class="chips">${[["all",en?"All three":"Zote tatu"],...Object.entries(C)].map(([k,v])=>`<button class="chip${ctry===k?" on":""}" data-ctry="${k}">${v}</button>`).join("")}</div>
+  <div class="chips">${[["near",en?"Near "+cn:"Karibu na "+cn],["all",en?"All three":"Zote tatu"],...Object.entries(C)].map(([k,v])=>`<button class="chip${ctry===k?" on":""}" data-ctry="${k}">${v}</button>`).join("")}</div>
   <div class="list">${list.map(x=>`<article class="card">
    <div class="at-top"><div style="min-width:0"><div class="name">${esc(x.n)}</div><div class="meta">${esc(x.r)} · ${esc(x.g)}</div></div><span class="flag ${x.k}">${x.k.toUpperCase()}</span></div>
    ${x.day?`<span class="near">${en?"Good day trip":"Safari ya siku moja"}</span>`:""}
@@ -572,7 +581,7 @@ function sights(){
    <div class="tags">${(en?x.doE:x.doS).map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
    <div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.n+", "+C[x.k])}">${en?"Open in Maps":"Fungua ramani"}</a></div>
   </article>`).join("")}</div>
-  <div class="demo">${en?"Travel times are rough guides. Check park fees, permits and opening times before you go.":"Muda wa safari ni makadirio. Hakikisha ada za hifadhi, vibali na saa za kufungua kabla ya kwenda."}</div>`;
+  <div class="demo">${en?(ctry==="near"?"Showing places best reached from "+cn+". Tap All three or a country to see more. ":"")+"Travel times are rough guides. Check park fees, permits and opening times before you go.":"Muda wa safari ni makadirio. Hakikisha ada za hifadhi, vibali na saa za kufungua kabla ya kwenda."}</div>`;
 }
 /* Per-city guide and stadium info. Host venues per the hosts' announced list; check CAF for final match allocations. */
 const sec=(h,items)=>`<div class="sec"><h3>${h}</h3><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`;
@@ -598,7 +607,7 @@ const CG={
  nbo:{en:()=>`<h2>Your first day in Nairobi</h2>`+
   sec("Money",["Prices are in Kenyan shillings (KES).","M-Pesa is used almost everywhere, from taxis to market stalls. Get a Safaricom SIM to use it.","Cards work in malls, hotels and bigger restaurants."])+
   sec("SIM card",["Buy a SIM at the airport or an official Safaricom or Airtel shop. Bring your passport to register."])+
-  sec("Getting around",["Uber and Bolt work across Nairobi and are the easiest option for visitors.","Matatus (minibuses) are cheap and colourful but crowded.","Traffic is heavy: leave extra time on match days.","The SGR train links Nairobi and Mombasa in about 5–6 hours."])+
+  sec("Getting around",["Uber and Bolt work across Nairobi and are the easiest option for visitors.","Matatus (minibuses) are cheap and colourful but crowded.","Traffic is heavy: leave extra time on match days.","The SGR train links Nairobi and Mombasa in about 5 hours."])+
   sec("Stay safe",["Emergency numbers: <b>999</b> or <b>112</b>.","Keep phones out of sight in the CBD and in crowds.","Nairobi is high up and cool in June–July, so bring a jacket."])+phr(SW_PHR.concat([["Sawa","OK / fine"],["Poa","Cool / good"]])),
   sw:()=>`<h2>Siku yako ya kwanza Nairobi</h2>`+
   sec("Pesa",["Bei ziko kwa shilingi za Kenya (KES).","M-Pesa inatumika karibu kila mahali. Nunua laini ya Safaricom."])+
@@ -633,7 +642,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo(0,0);return}
   if(b.dataset.fxf){fxf=b.dataset.fxf;render();return}
   if(b.dataset.watch){const h=document.getElementById("wtw");if(h)h.scrollIntoView({behavior:"smooth"});return}
-  if(b.dataset.city){city=b.dataset.city;ctry={nbo:"ke",kla:"ug"}[city]||"tz";render();window.scrollTo(0,0);return}
+  if(b.dataset.city){city=b.dataset.city;ctry="near";render();window.scrollTo(0,0);return}
   if(b.dataset.ctry){ctry=b.dataset.ctry;render();return}
   if(b.dataset.cat){cat=b.dataset.cat;render();return}
   if(b.dataset.more){const i=+b.dataset.more;open.has(i)?open.delete(i):open.add(i);render();return}
