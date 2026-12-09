@@ -147,7 +147,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding-block:8px}
     <div class="top">
       <div class="bwrap"><svg class="rlogo" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="36" fill="#1F2A44"/><g stroke="#D4AF37" stroke-width="12" stroke-linecap="round" fill="none"><line x1="60" y1="40" x2="60" y2="160"/><line x1="60" y1="40" x2="120" y2="40"/><line x1="120" y1="40" x2="140" y2="75"/><line x1="140" y1="75" x2="120" y2="105"/><line x1="120" y1="105" x2="60" y2="105"/><line x1="100" y1="105" x2="145" y2="160"/></g><g fill="#1F2A44" stroke="#D4AF37" stroke-width="7"><circle cx="60" cy="40" r="13"/><circle cx="120" cy="40" r="11"/><circle cx="140" cy="75" r="13"/><circle cx="60" cy="105" r="11"/><circle cx="60" cy="160" r="13"/><circle cx="145" cy="160" r="13"/></g></svg><div class="brand">Karibu <b>AFCON</b><small id="t-sub">by Radken Consolidated</small></div></div>
       <div class="lang" role="group" aria-label="Language">
-        <button id="l-en" aria-pressed="true">EN</button><button id="l-sw" aria-pressed="false">SW</button>
+        <button id="l-en" aria-pressed="true" lang="en">EN</button><button id="l-sw" aria-pressed="false" lang="sw">SW</button><button id="l-fr" aria-pressed="false" lang="fr">FR</button><button id="l-ar" aria-pressed="false" lang="ar">AR</button><button id="l-es" aria-pressed="false" lang="es">ES</button><button id="l-pt" aria-pressed="false" lang="pt">PT</button>
       </div>
     </div>
     <div class="city" id="cities"></div>
@@ -164,8 +164,15 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding-block:8px}
 <nav aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
 <div class="toast" id="toast" hidden></div>
 
+<script src="i18n.js"></script>
 <script>
 const RADKEN_WA="255786670743", RADKEN_SHOW="0786 670 743", SITE="https://radken-tech.github.io/karibu/?v=2";
+/* Languages: English and Kiswahili are written inline; French, Arabic, Spanish and Portuguese come from i18n.js, keyed by the English text (anything missing falls back to English). */
+const LANGS=["en","sw","fr","ar","es","pt"];
+const I18N=window.KARIBU_I18N||{};
+function tr(s){ if(lang==="en"||lang==="sw") return s; if(Array.isArray(s)) return s.map(tr); const d=I18N[lang]; return (d&&d[s]!=null)?d[s]:s; }
+function X(e,s){ return lang==="sw"?s:lang==="en"?e:tr(e); }
+function asEN(fn){ const l=lang; lang="en"; try{ return fn(); } finally{ lang=l; } }
 const T={
  en:{sub:"by Radken Consolidated",explore:"Explore",guide:"Guide",match:"Matchday",biz:"For businesses",see:"Attractions",
   demo:"Prototype — all listings below are samples, not real businesses.",
@@ -185,9 +192,9 @@ const T={
 const KICKOFF=new Date("2027-06-19T00:00:00+03:00");
 function countdown(){
   const ms=Math.max(0,KICKOFF-Date.now()), d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
-  const lb=lang==="en"?["Days","Hours","Mins","Host nations"]:["Siku","Saa","Dakika","Wenyeji"];
-  return `<div class="hero"><span class="k">${lang==="en"?"Kickoff · 19 June 2027":"Mechi ya ufunguzi · 19 Juni 2027"}</span>
-  <h2 style="color:inherit">${lang==="en"?"East Africa hosts Africa. Pamoja.":"Afrika Mashariki inaikaribisha Afrika. Pamoja."}</h2>
+  const lb=X(["Days","Hours","Mins","Host nations"],["Siku","Saa","Dakika","Wenyeji"]);
+  return `<div class="hero"><span class="k">${X("Kickoff · 19 June 2027","Mechi ya ufunguzi · 19 Juni 2027")}</span>
+  <h2 style="color:inherit">${X("East Africa hosts Africa. Pamoja.","Afrika Mashariki inaikaribisha Afrika. Pamoja.")}</h2>
   <span>Tanzania · Kenya · Uganda</span>
   <div class="cd" id="cd"><div><b class="r">${d}</b><span>${lb[0]}</span></div><div><b class="y">${h}</b><span>${lb[1]}</span></div><div><b class="g">${m}</b><span>${lb[2]}</span></div><div><b class="bl">3</b><span>${lb[3]}</span></div></div></div>`;
 }
@@ -200,15 +207,15 @@ const L=[
   x:"Restaurant, bar and events spot in Kunduchi: grilled platters and nyama choma, cold drinks, live bands and BBQ on Saturday nights, and big matches on the screen. Instagram: @kunduchiview_resort. Ask on WhatsApp for the menu and prices."}
 ];
 let city="dar", ctry="near", fxf="all", lang="en", tab="explore", cat="all", q="", open=new Set();
-try{const s=localStorage.getItem("karibu-lang"); if(s==="sw"||s==="en") lang=s}catch(e){}
-const $=id=>document.getElementById(id), t=k=>T[lang][k];
+try{const s=localStorage.getItem("karibu-lang"); if(LANGS.includes(s)) lang=s}catch(e){}
+const $=id=>document.getElementById(id), t=k=>(T[lang]||{})[k]??tr(T.en[k]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ICON={explore:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',guide:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',match:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/>',see:'<path d="m3 20 6-11 4 6 3-4 5 9z"/><circle cx="17" cy="6" r="2"/>',biz:'<path d="M3 9 5 4h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>'};
 function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,3200)}
 function chrome(){
-  $("t-sub").textContent=t("sub"); $("rk-p").textContent=lang==="en"?"One trusted partner for your tech, design, people and growth, powered by smart systems, in Tanzania and Kenya.":"Mshirika mmoja unayemwamini kwa teknolojia, ubunifu, watu na ukuaji wa biashara yako, kwa mifumo janja, Tanzania na Kenya."; $("t-foot").textContent=t("foot");
-  $("l-en").setAttribute("aria-pressed",lang==="en"); $("l-sw").setAttribute("aria-pressed",lang==="sw");
-  document.documentElement.lang=lang;
+  $("t-sub").textContent=t("sub"); $("rk-p").textContent=X("One trusted partner for your tech, design, people and growth, powered by smart systems, in Tanzania and Kenya.","Mshirika mmoja unayemwamini kwa teknolojia, ubunifu, watu na ukuaji wa biashara yako, kwa mifumo janja, Tanzania na Kenya."); $("t-foot").textContent=t("foot");
+  LANGS.forEach(l=>{const e=$("l-"+l);if(e)e.setAttribute("aria-pressed",lang===l)});
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   $("cities").innerHTML=CITIES.map(([id,n])=>`<button data-city="${id}" ${city===id?'class="on" aria-current="true"':""}>${n}</button>`).join("");
   $("tabs").innerHTML=["explore","see","guide","match","biz"].map(k=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[k]}</svg>${t(k)}</button>`).join("");
 }
@@ -217,28 +224,28 @@ function card(x){
   return `<article class="card${x.f?" feat":""}">
    ${x.f?`<span class="badge">${t("featured")}</span>`:""}
    <div class="row"><div style="min-width:0"><div class="name">${esc(x.n)}</div>
-   <div class="meta">${esc(x.a)}${x.d!=null?` · ~${x.d} km ${t("stadium")}`:""}</div></div></div>
+   <div class="meta">${esc(tr(x.a))}${x.d!=null?` · ~${x.d} km ${t("stadium")}`:""}</div></div></div>
    ${x.p?`<div class="price">${esc(x.p)}</div>`:""}
-   <div class="tags">${x.t.map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
-   ${o?`<div class="meta" style="color:var(--ink)">${esc(x.x)}</div>`:""}
+   <div class="tags">${x.t.map(g=>`<span class="tag">${esc(tr(g))}</span>`).join("")}</div>
+   ${o?`<div class="meta" style="color:var(--ink)">${esc(tr(x.x))}</div>`:""}
    <div class="acts">${x.w?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(x.w)}">${t("chat")}</a>`:""}
    <button class="btn ghost" data-more="${i}" aria-expanded="${o}">${o?t("less"):t("details")}</button></div></article>`;
 }
 function soon(){
   const en=lang==="en", cn=CITIES.find(c=>c[0]===city)[1];
-  return `<div class="sec"><h3>${en?"Listings opening soon in "+cn:"Orodha ya biashara inakuja hivi karibuni "+cn}</h3>
-   <p>${en?"Hotels, restaurants, sports bars, tour operators and drivers will appear here as they join. Meanwhile, see the Attractions and Guide tabs to plan your trip.":"Hoteli, migahawa, baa, waendeshaji utalii na madereva wataonekana hapa wakijiunga. Kwa sasa, angalia Vivutio na Mwongozo kupanga safari yako."}</p>
-   <p class="meta">${en?"Own a business here? Be one of the first listed.":"Una biashara hapa? Kuwa miongoni mwa wa kwanza."}</p>
-   <div class="acts"><a class="btn sun" target="_blank" rel="noopener" href="https://wa.me/${RADKEN_WA}?text=${encodeURIComponent("Hi Radken, I'd like to list my business in "+cn+" on Karibu AFCON.")}">${en?"List your business":"Orodhesha biashara yako"}</a>
-   <button class="btn ghost" data-tab="see">${en?"See attractions":"Ona vivutio"}</button></div></div>`;
+  return `<div class="sec"><h3>${X("Listings opening soon in "+cn,"Orodha ya biashara inakuja hivi karibuni "+cn)}</h3>
+   <p>${X("Hotels, restaurants, sports bars, tour operators and drivers will appear here as they join. Meanwhile, see the Attractions and Guide tabs to plan your trip.","Hoteli, migahawa, baa, waendeshaji utalii na madereva wataonekana hapa wakijiunga. Kwa sasa, angalia Vivutio na Mwongozo kupanga safari yako.")}</p>
+   <p class="meta">${X("Own a business here? Be one of the first listed.","Una biashara hapa? Kuwa miongoni mwa wa kwanza.")}</p>
+   <div class="acts"><a class="btn sun" target="_blank" rel="noopener" href="https://wa.me/${RADKEN_WA}?text=${encodeURIComponent("Hi Radken, I'd like to list my business in "+cn+" on Karibu AFCON.")}">${X("List your business","Orodhesha biashara yako")}</a>
+   <button class="btn ghost" data-tab="see">${X("See attractions","Ona vivutio")}</button></div></div>`;
 }
 function explore(){
   const s=q.toLowerCase().trim();
   const items=L.filter(x=>(x.ci||"dar")===city&&(cat==="all"||[].concat(x.c).includes(cat))&&(!s||(x.n+" "+x.a+" "+x.t.join(" ")+" "+x.x).toLowerCase().includes(s)))
     .sort((a,b)=>(b.f||0)-(a.f||0));
-  return `${countdown()}<span class="byr"><svg class="rlogo" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="36" fill="#1F2A44"/><g stroke="#D4AF37" stroke-width="12" stroke-linecap="round" fill="none"><line x1="60" y1="40" x2="60" y2="160"/><line x1="60" y1="40" x2="120" y2="40"/><line x1="120" y1="40" x2="140" y2="75"/><line x1="140" y1="75" x2="120" y2="105"/><line x1="120" y1="105" x2="60" y2="105"/><line x1="100" y1="105" x2="145" y2="160"/></g><g fill="#1F2A44" stroke="#D4AF37" stroke-width="7"><circle cx="60" cy="40" r="13"/><circle cx="120" cy="40" r="11"/><circle cx="140" cy="75" r="13"/><circle cx="60" cy="105" r="11"/><circle cx="60" cy="160" r="13"/><circle cx="145" cy="160" r="13"/></g></svg>${lang==="en"?"Your East Africa visitor guide, brought to you by Radken Consolidated":"Mwongozo wako wa Afrika Mashariki, kutoka Radken Consolidated"}</span><button class="btn ghost" id="share" style="align-self:flex-start">${lang==="en"?"Share this guide":"Shiriki mwongozo huu"}</button>${L.some(x=>(x.ci||"dar")===city)?`<input class="search" id="q" type="search" placeholder="${t("search")}" value="${esc(q)}" aria-label="${t("search")}">
+  return `${countdown()}<span class="byr"><svg class="rlogo" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="36" fill="#1F2A44"/><g stroke="#D4AF37" stroke-width="12" stroke-linecap="round" fill="none"><line x1="60" y1="40" x2="60" y2="160"/><line x1="60" y1="40" x2="120" y2="40"/><line x1="120" y1="40" x2="140" y2="75"/><line x1="140" y1="75" x2="120" y2="105"/><line x1="120" y1="105" x2="60" y2="105"/><line x1="100" y1="105" x2="145" y2="160"/></g><g fill="#1F2A44" stroke="#D4AF37" stroke-width="7"><circle cx="60" cy="40" r="13"/><circle cx="120" cy="40" r="11"/><circle cx="140" cy="75" r="13"/><circle cx="60" cy="105" r="11"/><circle cx="60" cy="160" r="13"/><circle cx="145" cy="160" r="13"/></g></svg>${X("Your East Africa visitor guide, brought to you by Radken Consolidated","Mwongozo wako wa Afrika Mashariki, kutoka Radken Consolidated")}</span><button class="btn ghost" id="share" style="align-self:flex-start">${X("Share this guide","Shiriki mwongozo huu")}</button>${L.some(x=>(x.ci||"dar")===city)?`<input class="search" id="q" type="search" placeholder="${t("search")}" value="${esc(q)}" aria-label="${t("search")}">
   <div class="chips">${["all","stay","eat","watch","tours","move"].map(k=>`<button class="chip${cat===k?" on":""}" data-cat="${k}">${t(k)}</button>`).join("")}</div>
-  <div class="list" id="list">${items.length?items.map(card).join(""):`<div class="empty">${t("none")}</div>`}</div><p class="meta" style="text-align:center">${lang==="en"?"Own a business here?":"Una biashara hapa?"} <a style="color:var(--sun);font-weight:600" target="_blank" rel="noopener" href="https://wa.me/${RADKEN_WA}?text=${encodeURIComponent("Hi Radken, I would like to list my business on Karibu AFCON.")}">${lang==="en"?"Get listed with Radken":"Orodheshwa na Radken"}</a></p>`:soon()}`;
+  <div class="list" id="list">${items.length?items.map(card).join(""):`<div class="empty">${t("none")}</div>`}</div><p class="meta" style="text-align:center">${X("Own a business here?","Una biashara hapa?")} <a style="color:var(--sun);font-weight:600" target="_blank" rel="noopener" href="https://wa.me/${RADKEN_WA}?text=${encodeURIComponent("Hi Radken, I would like to list my business on Karibu AFCON.")}">${X("Get listed with Radken","Orodheshwa na Radken")}</a></p>`:soon()}`;
 }
 const GUIDE={
  en:`<h2>Your first day in Dar</h2>
@@ -262,46 +269,46 @@ const QUAL=[
  {md:"5–6",date:"March 2027",h:"Tanzania",a:"Guinea-Bissau & Madagascar",sc:"",v:"Dates and venues to be confirmed",k:"",up:1}
 ];
 function fx(m){
-  const en=lang==="en", tz=x=>x==="Tanzania"?`<b>${en?"Tanzania":"Tanzania"}</b>`:esc(x);
+  const en=lang==="en", tz=x=>x==="Tanzania"?`<b>${X("Tanzania","Tanzania")}</b>`:esc(x);
   const res=m.sc?(()=>{const [x,y]=m.sc.split("–").map(Number);const us=m.h==="Tanzania"?x-y:y-x;return us>0?"W":us<0?"L":"D"})():"";
-  const lbl={W:en?"Win":"Ushindi",L:en?"Loss":"Kipigo",D:en?"Draw":"Sare"}[res]||"";
+  const lbl={W:X("Win","Ushindi"),L:X("Loss","Kipigo"),D:X("Draw","Sare")}[res]||"";
   return `<div class="fx${m.up?" up":""}">
-   <div class="fx-d"><span>${en?"MD":"Mzunguko"} ${m.md}</span><b>${esc(m.date)}</b>${m.k?`<span>${m.k} EAT</span>`:""}</div>
-   <div class="fx-m"><div class="fx-t">${tz(m.h)} <span class="fx-s">${m.sc||"vs"}</span> ${tz(m.a)}</div><div class="meta">${esc(m.v)}</div></div>
-   ${res?`<span class="res ${res}">${lbl}</span>`:`<button class="btn ghost" data-watch="1">${en?"Where to watch":"Pa kuangalia"}</button>`}</div>`;
+   <div class="fx-d"><span>${X("MD","Mzunguko")} ${m.md}</span><b>${esc(tr(m.date))}</b>${m.k?`<span>${m.k} EAT</span>`:""}</div>
+   <div class="fx-m"><div class="fx-t">${tz(m.h)} <span class="fx-s">${m.sc||"vs"}</span> ${tz(tr(m.a))}</div><div class="meta">${esc(tr(m.v))}</div></div>
+   ${res?`<span class="res ${res}">${lbl}</span>`:`<button class="btn ghost" data-watch="1">${X("Where to watch","Pa kuangalia")}</button>`}</div>`;
 }
 function match(){
   const en=lang==="en", w=L.filter(x=>[].concat(x.c).includes("watch")&&(x.ci||"dar")===city), S=STAD[city], cn=CITIES.find(c=>c[0]===city)[1];
-  return `<div class="hero"><span class="k">${en?"Host stadium · "+cn:"Uwanja wa mashindano · "+cn}</span><h2 style="color:inherit">${esc(S.n)}</h2><span>${en?S.en:S.sw}</span></div>
+  return `<div class="hero"><span class="k">${X("Host stadium · "+cn,"Uwanja wa mashindano · "+cn)}</span><h2 style="color:inherit">${esc(S.n)}</h2><span>${X(S.en,S.sw)}</span></div>
 
-  <div class="sec"><div class="row"><h3>${en?"AFCON 2027 fixtures":"Ratiba ya AFCON 2027"}</h3></div>
-   <div class="keyd"><div><span>${en?"Opening match":"Mechi ya ufunguzi"}</span><b>19 ${en?"June":"Juni"} 2027</b></div><div><span>${en?"Final":"Fainali"}</span><b>17 ${en?"July":"Julai"} 2027</b></div><div><span>${en?"Hosts":"Wenyeji"}</span><b>TZ · KE · UG</b></div></div>
-   <div class="chips"><button class="chip${fxf==="all"?" on":""}" data-fxf="all">${en?"All matches":"Mechi zote"}</button><button class="chip${fxf==="dar"?" on":""}" data-fxf="dar">${esc(cn)}</button><button class="chip${fxf==="tz"?" on":""}" data-fxf="tz">Taifa Stars</button></div>
-   <div class="empty" style="padding:14px;border:1px dashed var(--line);border-radius:12px">${en?"Match-by-match schedule coming soon. Teams, dates, kick-off times and venues will appear here once CAF publishes them after the finals draw.":"Ratiba ya kila mechi inakuja karibuni. Timu, tarehe, saa na viwanja vitaonekana hapa CAF ikitoa ratiba baada ya droo ya fainali."}</div></div>
+  <div class="sec"><div class="row"><h3>${X("AFCON 2027 fixtures","Ratiba ya AFCON 2027")}</h3></div>
+   <div class="keyd"><div><span>${X("Opening match","Mechi ya ufunguzi")}</span><b>19 ${X("June","Juni")} 2027</b></div><div><span>${X("Final","Fainali")}</span><b>17 ${X("July","Julai")} 2027</b></div><div><span>${X("Hosts","Wenyeji")}</span><b>TZ · KE · UG</b></div></div>
+   <div class="chips"><button class="chip${fxf==="all"?" on":""}" data-fxf="all">${X("All matches","Mechi zote")}</button><button class="chip${fxf==="dar"?" on":""}" data-fxf="dar">${esc(cn)}</button><button class="chip${fxf==="tz"?" on":""}" data-fxf="tz">Taifa Stars</button></div>
+   <div class="empty" style="padding:14px;border:1px dashed var(--line);border-radius:12px">${X("Match-by-match schedule coming soon. Teams, dates, kick-off times and venues will appear here once CAF publishes them after the finals draw.","Ratiba ya kila mechi inakuja karibuni. Timu, tarehe, saa na viwanja vitaonekana hapa CAF ikitoa ratiba baada ya droo ya fainali.")}</div></div>
 
-  <div class="sec"><h3>${en?"Road to AFCON: Taifa Stars":"Njia ya AFCON: Taifa Stars"}</h3>
-   <p class="meta">${en?"Qualifying Group L with Nigeria, Guinea-Bissau and Madagascar. As co-hosts, Tanzania are already qualified for the finals.":"Kundi L la kufuzu pamoja na Nigeria, Guinea-Bissau na Madagascar. Kama wenyeji, Tanzania tayari imefuzu fainali."}</p>
+  <div class="sec"><h3>${X("Road to AFCON: Taifa Stars","Njia ya AFCON: Taifa Stars")}</h3>
+   <p class="meta">${X("Qualifying Group L with Nigeria, Guinea-Bissau and Madagascar. As co-hosts, Tanzania are already qualified for the finals.","Kundi L la kufuzu pamoja na Nigeria, Guinea-Bissau na Madagascar. Kama wenyeji, Tanzania tayari imefuzu fainali.")}</p>
    <div class="fxl">${QUAL.map(fx).join("")}</div></div>
 
-  <div class="sec"><h3>${en?"Match-day tips":"Ushauri siku ya mechi"}</h3><ul>${en?"<li>Leave early. "+S.tipE+"</li><li>Agree a pickup point with your driver before the match; phones get busy in crowds.</li><li>Carry water, a little cash and your ticket on your phone and on paper.</li>":"<li>"+S.tipS+"</li><li>Kubaliana na dereva mahali pa kukuchukua kabla ya mechi.</li><li>Beba maji, taslimu kidogo na tiketi yako kwenye simu na karatasi.</li>"}</ul></div>
-  <h3 id="wtw">${en?"Where to watch":"Mahali pa kuangalia"}</h3>${w.length?`<div class="list">${w.map(card).join("")}</div>`:`<p class="meta">${en?"Sports bars and fan spots will be listed here as they join.":"Baa na maeneo ya mashabiki wataorodheshwa hapa wakijiunga."}</p>`}`;
+  <div class="sec"><h3>${X("Match-day tips","Ushauri siku ya mechi")}</h3><ul>${X("<li>Leave early. "+S.tipE+"</li><li>Agree a pickup point with your driver before the match; phones get busy in crowds.</li><li>Carry water, a little cash and your ticket on your phone and on paper.</li>","<li>"+S.tipS+"</li><li>Kubaliana na dereva mahali pa kukuchukua kabla ya mechi.</li><li>Beba maji, taslimu kidogo na tiketi yako kwenye simu na karatasi.</li>")}</ul></div>
+  <h3 id="wtw">${X("Where to watch","Mahali pa kuangalia")}</h3>${w.length?`<div class="list">${w.map(card).join("")}</div>`:`<p class="meta">${X("Sports bars and fan spots will be listed here as they join.","Baa na maeneo ya mashabiki wataorodheshwa hapa wakijiunga.")}</p>`}`;
 }
 function biz(){
   const en=lang==="en";
-  return `<div class="hero"><span class="k">${en?"For hotels, restaurants, bars & tour operators":"Kwa hoteli, migahawa, baa na waendeshaji utalii"}</span>
-  <h2 style="color:inherit">${en?"Get in front of AFCON visitors":"Wafikie wageni wa AFCON"}</h2>
-  <span>${en?"Fans arriving in East Africa will use this guide to choose where to stay, eat and watch. Be on it before they land.":"Mashabiki watakaofika Afrika Mashariki watatumia mwongozo huu kuchagua malazi, chakula na mahali pa kuangalia mechi."}</span></div>
+  return `<div class="hero"><span class="k">${X("For hotels, restaurants, bars & tour operators","Kwa hoteli, migahawa, baa na waendeshaji utalii")}</span>
+  <h2 style="color:inherit">${X("Get in front of AFCON visitors","Wafikie wageni wa AFCON")}</h2>
+  <span>${X("Fans arriving in East Africa will use this guide to choose where to stay, eat and watch. Be on it before they land.","Mashabiki watakaofika Afrika Mashariki watatumia mwongozo huu kuchagua malazi, chakula na mahali pa kuangalia mechi.")}</span></div>
   <div class="tiers">
-   <div class="tier"><h3>${en?"Basic listing":"Orodha ya kawaida"}</h3><span class="p">${en?"Free":"Bure"}</span><span class="meta">${en?"Name, area, prices and WhatsApp button.":"Jina, eneo, bei na kitufe cha WhatsApp."}</span></div>
-   <div class="tier"><h3>${en?"Featured":"Maalum"}</h3><span class="p">${en?"Price to be announced":"Bei itatangazwa"}</span><span class="meta">${en?"Top of your category, gold badge, photos.":"Juu ya kundi lako, alama ya dhahabu, picha."}</span></div>
-   <div class="tier hl"><h3>AFCON Ready</h3><span class="p">${en?"Package — ask us":"Kifurushi — tuulize"}</span><span class="meta">${en?"Featured listing plus Google profile, website, match-day posters and social media by Radken.":"Orodha maalum pamoja na Google, tovuti, mabango na mitandao ya kijamii kutoka Radken."}</span></div>
+   <div class="tier"><h3>${X("Basic listing","Orodha ya kawaida")}</h3><span class="p">${X("Free","Bure")}</span><span class="meta">${X("Name, area, prices and WhatsApp button.","Jina, eneo, bei na kitufe cha WhatsApp.")}</span></div>
+   <div class="tier"><h3>${X("Featured","Maalum")}</h3><span class="p">${X("Price to be announced","Bei itatangazwa")}</span><span class="meta">${X("Top of your category, gold badge, photos.","Juu ya kundi lako, alama ya dhahabu, picha.")}</span></div>
+   <div class="tier hl"><h3>AFCON Ready</h3><span class="p">${X("Package — ask us","Kifurushi — tuulize")}</span><span class="meta">${X("Featured listing plus Google profile, website, match-day posters and social media by Radken.","Orodha maalum pamoja na Google, tovuti, mabango na mitandao ya kijamii kutoka Radken.")}</span></div>
   </div>
-  <div class="sec"><h3>${en?"List your business with Radken":"Orodhesha biashara yako na Radken"}</h3>
-   <p>${en?"Message Radken on WhatsApp or call:":"Tuma ujumbe kwa Radken WhatsApp au piga:"}</p>
+  <div class="sec"><h3>${X("List your business with Radken","Orodhesha biashara yako na Radken")}</h3>
+   <p>${X("Message Radken on WhatsApp or call:","Tuma ujumbe kwa Radken WhatsApp au piga:")}</p>
    <span class="num">${RADKEN_SHOW}</span>
-   <div class="acts"><a class="btn sun" target="_blank" rel="noopener" href="https://wa.me/${RADKEN_WA}?text=${encodeURIComponent("Hi Radken, I'd like to list my business on Karibu AFCON.")}">${en?"Message on WhatsApp":"Tuma WhatsApp"}</a>
-   <button class="btn ghost" id="copy">${en?"Copy number":"Nakili namba"}</button></div></div>
-  <div class="sec"><h3>${en?"Put Karibu AFCON in your venue":"Weka Karibu AFCON kwenye biashara yako"}</h3><p>${en?"Print our free QR poster for your reception, tables or bar, so your guests can open the guide.":"Chapisha bango letu la QR la bure kwa mapokezi, meza au baa, ili wageni wako wafungue mwongozo."}</p><div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://radken-tech.github.io/karibu/poster.html">${en?"Get the QR poster":"Pata bango la QR"}</a></div></div>`;
+   <div class="acts"><a class="btn sun" target="_blank" rel="noopener" href="https://wa.me/${RADKEN_WA}?text=${encodeURIComponent("Hi Radken, I'd like to list my business on Karibu AFCON.")}">${X("Message on WhatsApp","Tuma WhatsApp")}</a>
+   <button class="btn ghost" id="copy">${X("Copy number","Nakili namba")}</button></div></div>
+  <div class="sec"><h3>${X("Put Karibu AFCON in your venue","Weka Karibu AFCON kwenye biashara yako")}</h3><p>${X("Print our free QR poster for your reception, tables or bar, so your guests can open the guide.","Chapisha bango letu la QR la bure kwa mapokezi, meza au baa, ili wageni wako wafungue mwongozo.")}</p><div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://radken-tech.github.io/karibu/poster.html">${X("Get the QR poster","Pata bango la QR")}</a></div></div>`;
 }
 /* Real attractions across the three host nations. Travel times are rough guides from the nearest host city. */
 const SIGHTS=[
@@ -577,27 +584,27 @@ const NEAR={
 const IMG={"Stone Town, Zanzibar": "img/stone-town-zanzibar.jpg", "Nungwi & Kendwa beaches": "img/nungwi-kendwa-beaches.jpg", "Bagamoyo": "img/bagamoyo.jpg", "Serengeti National Park": "img/serengeti-national-park.jpg", "Ngorongoro Crater": "img/ngorongoro-crater.jpg", "Mount Kilimanjaro": "img/mount-kilimanjaro.jpg", "Mafia Island": "img/mafia-island.jpg", "Nairobi National Park": "img/nairobi-national-park.jpg", "Giraffe Centre & elephant orphanage": "img/giraffe-centre-elephant-orphanage.jpg", "Maasai Mara": "img/maasai-mara.jpg", "Lake Naivasha & Hell's Gate": "img/lake-naivasha-hell-s-gate.jpg", "Lake Nakuru National Park": "img/lake-nakuru-national-park.jpg", "Mombasa & Diani Beach": "img/mombasa-diani-beach.jpg", "Lamu Old Town": "img/lamu-old-town.jpg", "Murchison Falls National Park": "img/murchison-falls-national-park.jpg", "Bwindi Impenetrable Forest": "img/bwindi-impenetrable-forest.jpg", "Rwenzori Mountains": "img/rwenzori-mountains.jpg", "Dar es Salaam city sights": "img/dar-es-salaam-city-sights.jpg", "Jozani Forest": "img/jozani-forest.jpg", "Tarangire National Park": "img/tarangire-national-park.jpg", "Lake Manyara National Park": "img/lake-manyara-national-park.jpg", "Nyerere National Park (Selous)": "img/nyerere-national-park-selous.jpg", "Ruaha National Park": "img/ruaha-national-park.jpg", "Kilwa Kisiwani ruins": "img/kilwa-kisiwani-ruins.jpg", "Gombe Stream National Park": "img/gombe-stream-national-park.jpg", "Mount Kenya": "img/mount-kenya.jpg", "Samburu National Reserve": "img/samburu-national-reserve.jpg", "Kisumu & Lake Victoria": "img/kisumu-lake-victoria.jpg", "Kampala city sights": "img/kampala-city-sights.jpg", "Sipi Falls": "img/sipi-falls.jpg", "Kidepo Valley National Park": "img/kidepo-valley-national-park.jpg", "Entebbe & Lake Victoria": "img/entebbe-lake-victoria.jpg", "Mwanza & Lake Victoria": "img/mwanza-lake-victoria.jpg", "Nairobi city sights": "img/nairobi-city-sights.jpg", "Watamu & Malindi": "img/watamu-malindi.jpg", "Kakamega Forest": "img/kakamega-forest.jpg", "Kibale National Park": "img/kibale-national-park.jpg", "Hoima & Lake Albert": "img/hoima-lake-albert.jpg", "Ziwa Rhino Sanctuary": "img/ziwa-rhino-sanctuary.jpg", "Bongoyo & Mbudya islands": "img/bongoyo-mbudya-islands.jpg", "Usambara Mountains, Lushoto": "img/usambara-mountains-lushoto.jpg", "Lake Bogoria": "img/lake-bogoria.jpg", "Queen Elizabeth National Park": "img/queen-elizabeth-national-park.jpg", "Lake Bunyonyi": "img/lake-bunyonyi.jpg", "Source of the Nile, Jinja": "img/source-of-the-nile-jinja.jpg"};
 const IMGSRC={"Stone Town, Zanzibar": "https://en.wikipedia.org/wiki/Stone_Town", "Nungwi & Kendwa beaches": "https://en.wikipedia.org/wiki/Nungwi", "Bagamoyo": "https://en.wikipedia.org/wiki/Bagamoyo", "Serengeti National Park": "https://en.wikipedia.org/wiki/Serengeti_National_Park", "Ngorongoro Crater": "https://en.wikipedia.org/wiki/Ngorongoro_Crater", "Mount Kilimanjaro": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro", "Mafia Island": "https://en.wikipedia.org/wiki/Mafia_Island", "Nairobi National Park": "https://en.wikipedia.org/wiki/Nairobi_National_Park", "Giraffe Centre & elephant orphanage": "https://en.wikipedia.org/wiki/Giraffe_Centre", "Maasai Mara": "https://en.wikipedia.org/wiki/Maasai_Mara", "Lake Naivasha & Hell's Gate": "https://en.wikipedia.org/wiki/Hell's_Gate_National_Park", "Lake Nakuru National Park": "https://en.wikipedia.org/wiki/Lake_Nakuru_National_Park", "Mombasa & Diani Beach": "https://en.wikipedia.org/wiki/Fort_Jesus", "Lamu Old Town": "https://en.wikipedia.org/wiki/Lamu_Old_Town", "Murchison Falls National Park": "https://en.wikipedia.org/wiki/Murchison_Falls_National_Park", "Bwindi Impenetrable Forest": "https://en.wikipedia.org/wiki/Bwindi_Impenetrable_National_Park", "Rwenzori Mountains": "https://en.wikipedia.org/wiki/Rwenzori_Mountains", "Dar es Salaam city sights": "https://en.wikipedia.org/wiki/National_Museum_of_Tanzania", "Jozani Forest": "https://en.wikipedia.org/wiki/Jozani_Chwaka_Bay_National_Park", "Tarangire National Park": "https://en.wikipedia.org/wiki/Tarangire_National_Park", "Lake Manyara National Park": "https://en.wikipedia.org/wiki/Lake_Manyara_National_Park", "Nyerere National Park (Selous)": "https://en.wikipedia.org/wiki/Nyerere_National_Park", "Ruaha National Park": "https://en.wikipedia.org/wiki/Ruaha_National_Park", "Kilwa Kisiwani ruins": "https://en.wikipedia.org/wiki/Kilwa_Kisiwani", "Gombe Stream National Park": "https://en.wikipedia.org/wiki/Gombe_Stream_National_Park", "Mount Kenya": "https://en.wikipedia.org/wiki/Mount_Kenya", "Samburu National Reserve": "https://en.wikipedia.org/wiki/Samburu_National_Reserve", "Kisumu & Lake Victoria": "https://en.wikipedia.org/wiki/Kisumu", "Kampala city sights": "https://en.wikipedia.org/wiki/Kasubi_Tombs", "Sipi Falls": "https://en.wikipedia.org/wiki/Sipi_Falls", "Kidepo Valley National Park": "https://en.wikipedia.org/wiki/Kidepo_Valley_National_Park", "Entebbe & Lake Victoria": "https://en.wikipedia.org/wiki/Entebbe", "Mwanza & Lake Victoria": "https://en.wikipedia.org/wiki/Mwanza", "Nairobi city sights": "https://en.wikipedia.org/wiki/Nairobi_National_Museum", "Watamu & Malindi": "https://en.wikipedia.org/wiki/Gedi_Ruins", "Kakamega Forest": "https://en.wikipedia.org/wiki/Kakamega_Forest", "Kibale National Park": "https://en.wikipedia.org/wiki/Kibale_National_Park", "Hoima & Lake Albert": "https://en.wikipedia.org/wiki/Mparo_Tombs", "Ziwa Rhino Sanctuary": "https://en.wikipedia.org/wiki/Ziwa_Rhino_Sanctuary", "Bongoyo & Mbudya islands": "https://en.wikipedia.org/wiki/Bongoyo_Island", "Usambara Mountains, Lushoto": "https://en.wikipedia.org/wiki/Lushoto", "Lake Bogoria": "https://en.wikipedia.org/wiki/Lake_Bogoria_National_Reserve", "Queen Elizabeth National Park": "https://en.wikipedia.org/wiki/Queen_Elizabeth_National_Park", "Lake Bunyonyi": "https://en.wikipedia.org/wiki/Lake_Bunyonyi", "Source of the Nile, Jinja": "https://en.wikipedia.org/wiki/Source_of_the_Nile"};
 function sights(){
-  const en=lang==="en", C={tz:"Tanzania",ke:"Kenya",ug:"Uganda"};
+  const en=lang==="en", C={tz:"Tanzania",ke:"Kenya",ug:"Uganda"}, CL={tz:tr("Tanzania"),ke:tr("Kenya"),ug:tr("Uganda")};
   const cn=CITIES.find(c=>c[0]===city)[1], near=NEAR[city]||[];
   const list=SIGHTS.filter(x=>ctry==="near"?near.includes(x.n):(ctry==="all"||x.k===ctry)).sort((a,b)=>"tzkeug".indexOf(a.k)-"tzkeug".indexOf(b.k));
-  return `<div class="hero"><span class="k">${en?"Beyond the stadium":"Zaidi ya uwanja"}</span>
-  <h2 style="color:inherit">${en?"See East Africa while you're here":"Tembelea Afrika Mashariki ukiwa hapa"}</h2>
-  <span>${en?SIGHTS.length+" attractions and things to do across Tanzania, Kenya and Uganda.":"Vivutio "+SIGHTS.length+" na shughuli Tanzania, Kenya na Uganda."}</span></div>
-  <div class="chips">${[["near",en?"Near "+cn:"Karibu na "+cn],["all",en?"All three":"Zote tatu"],...Object.entries(C)].map(([k,v])=>`<button class="chip${ctry===k?" on":""}" data-ctry="${k}">${v}</button>`).join("")}</div>
+  return `<div class="hero"><span class="k">${X("Beyond the stadium","Zaidi ya uwanja")}</span>
+  <h2 style="color:inherit">${X("See East Africa while you're here","Tembelea Afrika Mashariki ukiwa hapa")}</h2>
+  <span>${X(SIGHTS.length+" attractions and things to do across Tanzania, Kenya and Uganda.","Vivutio "+SIGHTS.length+" na shughuli Tanzania, Kenya na Uganda.")}</span></div>
+  <div class="chips">${[["near",X("Near "+cn,"Karibu na "+cn)],["all",X("All three","Zote tatu")],...Object.entries(CL)].map(([k,v])=>`<button class="chip${ctry===k?" on":""}" data-ctry="${k}">${v}</button>`).join("")}</div>
   <div class="list">${list.map(x=>`<article class="card">
-   ${IMG[x.n]?`<div class="ph"><img loading="lazy" src="${IMG[x.n]}" alt="${esc(x.n)}" onerror="this.parentNode.remove()"><a href="${IMGSRC[x.n]}" target="_blank" rel="noopener">${en?"Photo: Wikimedia Commons":"Picha: Wikimedia Commons"}</a></div>`:""}
-   <div class="at-top"><div style="min-width:0"><div class="name">${esc(x.n)}</div><div class="meta">${esc(x.r)} · ${esc(x.g)}</div></div><span class="flag ${x.k}">${x.k.toUpperCase()}</span></div>
-   ${x.day?`<span class="near">${en?"Good day trip":"Safari ya siku moja"}</span>`:""}
-   <div style="font-size:.92rem">${esc(en?x.en:x.sw)}</div>
-   <div class="meta" style="font-weight:600;color:var(--ink)">${en?"Things to do":"Shughuli"}</div>
-   <div class="tags">${(en?x.doE:x.doS).map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
-   <div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.n+", "+C[x.k])}">${en?"Open in Maps":"Fungua ramani"}</a></div>
+   ${IMG[x.n]?`<div class="ph"><img loading="lazy" src="${IMG[x.n]}" alt="${esc(x.n)}" onerror="this.parentNode.remove()"><a href="${IMGSRC[x.n]}" target="_blank" rel="noopener">${X("Photo: Wikimedia Commons","Picha: Wikimedia Commons")}</a></div>`:""}
+   <div class="at-top"><div style="min-width:0"><div class="name">${esc(x.n)}</div><div class="meta">${esc(tr(x.r))} · ${esc(tr(x.g))}</div></div><span class="flag ${x.k}">${x.k.toUpperCase()}</span></div>
+   ${x.day?`<span class="near">${X("Good day trip","Safari ya siku moja")}</span>`:""}
+   <div style="font-size:.92rem">${esc(X(x.en,x.sw))}</div>
+   <div class="meta" style="font-weight:600;color:var(--ink)">${X("Things to do","Shughuli")}</div>
+   <div class="tags">${(X(x.doE,x.doS)).map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
+   <div class="acts"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.n+", "+C[x.k])}">${X("Open in Maps","Fungua ramani")}</a></div>
   </article>`).join("")}</div>
-  <div class="demo">${en?(ctry==="near"?"Showing places best reached from "+cn+". Tap All three or a country to see more. ":"")+"Travel times are rough guides. Check park fees, permits and opening times before you go.":"Muda wa safari ni makadirio. Hakikisha ada za hifadhi, vibali na saa za kufungua kabla ya kwenda."}</div>`;
+  <div class="demo">${X((ctry==="near"?"Showing places best reached from "+cn+". Tap All three or a country to see more. ":"")+"Travel times are rough guides. Check park fees, permits and opening times before you go.","Muda wa safari ni makadirio. Hakikisha ada za hifadhi, vibali na saa za kufungua kabla ya kwenda.")}</div>`;
 }
 /* Per-city guide and stadium info. Host venues per the hosts' announced list; check CAF for final match allocations. */
 const sec=(h,items)=>`<div class="sec"><h3>${h}</h3><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`;
-const phr=rows=>`<div class="sec"><h3>${lang==="en"?"Useful phrases":"Maneno muhimu"}</h3><div class="phr">${rows.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join("")}</div></div>`;
+const phr=rows=>`<div class="sec"><h3>${X("Useful phrases","Maneno muhimu")}</h3><div class="phr">${rows.map(([a,b])=>`<b>${a}</b><span>${tr(b)}</span>`).join("")}</div></div>`;
 const SW_PHR=[["Karibu","Welcome"],["Asante (sana)","Thank you (very much)"],["Habari?","How are you?"],["Bei gani?","How much?"],["Pole pole","Slowly, take it easy"],["Goli!","Goal!"]];
 const CG={
  zan:{en:()=>`<h2>Your first day in Zanzibar</h2>`+
@@ -645,12 +652,12 @@ const STAD={
 };
 function render(){
   chrome();
-  $("view").innerHTML = tab==="explore"?explore():tab==="see"?sights():tab==="guide"?(city==="dar"?GUIDE[lang]:CG[city][lang]()):tab==="match"?match():biz();
+  $("view").innerHTML = tab==="explore"?explore():tab==="see"?sights():tab==="guide"?(city==="dar"?X(GUIDE.en,GUIDE.sw):X(asEN(CG[city].en),CG[city].sw())):tab==="match"?match():biz();
   const qi=$("q"); if(qi){qi.addEventListener("input",e=>{q=e.target.value;const tmp=document.createElement("div");tmp.innerHTML=explore();$("list").innerHTML=tmp.querySelector("#list").innerHTML})}
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
-  if(b.id==="l-en"||b.id==="l-sw"){lang=b.id==="l-en"?"en":"sw";try{localStorage.setItem("karibu-lang",lang)}catch(_){}render();return}
+  if(b.id&&b.id.startsWith("l-")&&LANGS.includes(b.id.slice(2))){lang=b.id.slice(2);try{localStorage.setItem("karibu-lang",lang)}catch(_){}render();return}
   if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo(0,0);return}
   if(b.dataset.fxf){fxf=b.dataset.fxf;render();return}
   if(b.dataset.watch){const h=document.getElementById("wtw");if(h)h.scrollIntoView({behavior:"smooth"});return}
@@ -659,9 +666,9 @@ document.addEventListener("click",e=>{
   if(b.dataset.cat){cat=b.dataset.cat;render();return}
   if(b.dataset.more){const i=+b.dataset.more;open.has(i)?open.delete(i):open.add(i);render();return}
   if(b.dataset.wa){toast(t("demoToast"));return}
-  if(b.id==="share"){const txt=lang==="en"?"Karibu AFCON: free East Africa visitor guide for AFCON 2027, by Radken Consolidated":"Karibu AFCON: mwongozo wa bure wa wageni AFCON 2027, kutoka Radken Consolidated";
+  if(b.id==="share"){const txt=X("Karibu AFCON: free East Africa visitor guide for AFCON 2027, by Radken Consolidated","Karibu AFCON: mwongozo wa bure wa wageni AFCON 2027, kutoka Radken Consolidated");
     if(navigator.share){navigator.share({title:"Karibu AFCON",text:txt,url:SITE}).catch(()=>{})}else{window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+SITE),"_blank","noopener")}return}
-  if(b.id==="copy"){navigator.clipboard?.writeText(RADKEN_SHOW).then(()=>toast(lang==="en"?"Number copied":"Namba imenakiliwa"),()=>toast(RADKEN_SHOW)).catch?.(()=>{});if(!navigator.clipboard)toast(RADKEN_SHOW)}
+  if(b.id==="copy"){navigator.clipboard?.writeText(RADKEN_SHOW).then(()=>toast(X("Number copied","Namba imenakiliwa")),()=>toast(RADKEN_SHOW)).catch?.(()=>{});if(!navigator.clipboard)toast(RADKEN_SHOW)}
 });
 render();
 </script>
