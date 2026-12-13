@@ -161,6 +161,15 @@
       "contact": "Kenny Rodgers",
       "video": "social/video/2026-12-12-ready-for-2027.mp4",
       "image": "social/img/2026-12-12-ready-for-2027.jpg"
+    },
+    {
+      "date": "2026-12-13",
+      "division": "Radken Technologies",
+      "format": "image",
+      "angle": "common problem: staff leave but keep access — 4-step IT exit checklist (own logins, access list, disable accounts on last day, collect devices/change shared passwords in a written IT policy)",
+      "headline": "When staff leave, does their access leave too?",
+      "contact": "Emmanuel Shirima",
+      "image": "social/img/2026-12-13-staff-exit-access.jpg"
     }
   ]
 }
