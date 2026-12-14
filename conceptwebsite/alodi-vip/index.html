@@ -178,12 +178,9 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer class="g"><div class="in"><span>Alodi V.I.P Apartments · @alodi_v.i.p_apartments</span><span>Concept by Radken · photos from @alodi_v.i.p_apartments</span></div></footer>
 </div>
 
-<div class="expired" id="gone" hidden><div><h1>Preview ended</h1><p style="color:var(--mute)">This concept preview has expired.</p></div></div>
 
 <script>
 {
-const EXPIRES=Date.UTC(2026,11,18,21,0);
-if(Date.now()>=EXPIRES){document.getElementById("site").hidden=true;document.getElementById("gone").hidden=false;}
 
 const ic={
  pool:'<rect x="6" y="30" width="44" height="18" rx="4" fill="#19d3e6"/><path d="M6 38q6-5 11 0t11 0 11 0 11 0" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M16 30V10m12 20V10M16 16h12M16 23h12" stroke="#ffc94a" stroke-width="3"/>',
