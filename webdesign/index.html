@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radken Web Design · Radken Consolidated</title>
+<meta name="description" content="Websites for Tanzanian businesses, built from your own Instagram photos, menu and prices. Starter from TZS 250,000, Business, Shop and yearly Care plans. Radken Web Design by Kenny Rodgers.">
+<link rel="canonical" href="https://radken.pages.dev/webdesign/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: same family as the other Radken divisions (navy parent, Bricolage + Plex). Division accent is sky blue, the colour Get Found always used.
+   Hero pairs the promise with two live client sites in phone frames; then the four packages, live examples, how it works, add-ons, contact. */
+:root{
+  --navy:#0B2545;--sky:#38bdf8;--sky-d:#0b7fb5;--gold:#E8AA42;
+  --bg:#F5F8FA;--surface:#fff;--fg:#13233A;--muted:#55657A;--line:#D9E1E8;--tint:#E3F4FC;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1626;--surface:#122139;--fg:#E7EEF5;--muted:#9AAABD;--line:#22344F;--tint:#11314a;--sky-d:#7dd3fc;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1626;--surface:#122139;--fg:#E7EEF5;--muted:#9AAABD;--line:#22344F;--tint:#11314a;--sky-d:#7dd3fc;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:36px;height:36px}
+.logo b{display:block;font:800 20px/1 var(--display);letter-spacing:.06em}
+.logo span{display:block;font:600 11px/1 var(--body);letter-spacing:.2em;color:var(--sky);margin-top:4px}
+nav{display:flex;gap:18px;font-weight:600;font-size:15px;align-items:center}
+nav a{text-decoration:none;opacity:.88}
+nav a:hover{opacity:1;color:var(--sky)}
+.lang{font:600 13px var(--body);border:1px solid #ffffff4d;background:transparent;color:#fff;border-radius:999px;padding:6px 4px;cursor:pointer;min-height:36px}
+.lang span{padding:3px 9px;border-radius:999px;opacity:.7}
+.lang span.on{background:var(--sky);color:var(--navy);opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:10px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.p{background:var(--sky);color:var(--navy)}
+.btn.p:hover{background:#7dd3fc}
+.btn.o{border-color:#ffffff80;color:#fff}
+.btn.o:hover{background:#ffffff14}
+.btn.n{background:var(--navy);color:#fff}
+.btn.n:hover{background:#163a66}
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(40px,6vw,80px)}
+.eyebrow{display:inline-block;color:var(--sky);font-weight:700;font-size:14px;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero p.lede{font-size:18px;color:#cfdbea;max-width:34em;margin-bottom:24px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;color:#cfdbea;font-size:15px}
+.facts b{display:block;color:#fff;font:800 24px/1 var(--display)}
+.phones{position:relative;height:clamp(380px,42vw,520px)}
+.phone{position:absolute;width:52%;aspect-ratio:390/780;border-radius:30px;border:8px solid #1c3558;background:#1c3558;overflow:hidden;box-shadow:0 30px 60px #00000066}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phone.a{left:4%;top:6%;transform:rotate(-5deg)}
+.phone.b{right:4%;top:0;transform:rotate(4deg)}
+.phone small{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--navy);color:var(--sky);font:600 12px var(--body);padding:4px 10px;border-radius:999px;white-space:nowrap}
+section{padding-block:clamp(56px,7vw,96px)}
+.sec-head{max-width:680px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:10px}
+.sec-head p{color:var(--muted);font-size:17px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.tier.hl{border:2px solid var(--sky);box-shadow:0 18px 40px #38bdf826}
+.tier .pop{position:absolute;top:-13px;left:24px;background:var(--sky);color:var(--navy);font:700 12px var(--body);padding:4px 12px;border-radius:999px}
+.tier h3{font-size:22px;font-weight:800}
+.tier .for{color:var(--muted);font-size:14px;min-height:42px}
+.price{font:800 30px/1 var(--display);color:var(--fg)}
+.price small{display:block;font:500 13px/1.3 var(--body);color:var(--muted);margin-top:6px}
+.tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.tier li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.tier li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230b7fb5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.tier .btn{margin-top:auto}
+.note{color:var(--muted);font-size:14px;margin-top:18px}
+.ex{background:var(--surface);border-block:1px solid var(--line)}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.case{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);text-decoration:none;display:flex;flex-direction:column}
+.case img{width:100%;aspect-ratio:1200/750;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.case div{padding:18px 20px}
+.case h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.case p{color:var(--muted);font-size:15px}
+.case b{color:var(--sky-d);font-weight:700;font-size:15px;display:block;margin-top:8px}
+.case:hover h3{color:var(--sky-d)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--sky);font:800 18px var(--display);margin-bottom:12px}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:15px}
+.addons{display:flex;flex-wrap:wrap;gap:10px}
+.addons span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500}
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:12px}
+.contact p{color:#cfdbea;font-size:17px;margin-bottom:22px}
+.card{background:#ffffff0d;border:1px solid #ffffff26;border-radius:18px;padding:24px}
+.card dl{margin:0;display:grid;gap:12px}
+.card dt{color:var(--sky);font-size:13px;font-weight:600}
+.card dd{margin:0;font-weight:600}
+.card a{color:#fff}
+footer{background:#081a31;color:#9AAABD;font-size:14px;padding-block:22px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:980px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){nav a:not(.keep){display:none}.hero .wrap,.contact .wrap,.examples{grid-template-columns:minmax(0,1fr)}.phones{height:420px;max-width:420px;margin:0 auto;width:100%}.tiers,.steps{grid-template-columns:minmax(0,1fr)}.tier .for{min-height:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><img src="../social/brand/radken-mark.svg" alt=""><div><b>RADKEN</b><span>WEB DESIGN</span></div></a>
+  <nav aria-label="Pages">
+    <a href="#packages" data-sw="Vifurushi">Packages</a>
+    <a href="#examples" data-sw="Mifano">Examples</a>
+    <a href="#how" data-sw="Jinsi tunavyofanya">How it works</a>
+    <a href="#contact" data-sw="Mawasiliano">Contact</a>
+    <button class="lang keep" id="lang-toggle" type="button" aria-label="Switch language / Badilisha lugha"><span data-l="en" class="on">EN</span><span data-l="sw">SW</span></button>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow" data-sw="Radken Web Design · Tanzania">Radken Web Design · Tanzania</span>
+    <h1 data-sw="Tovuti zinazoleta wateja <em>hadi WhatsApp yako.</em>">Websites that send customers <em>straight to your WhatsApp.</em></h1>
+    <p class="lede" data-sw="Tunajenga tovuti yako kutoka kwenye picha, menyu na bei zako za Instagram. Inafanya kazi vizuri kwenye simu, ina kitufe cha WhatsApp, na iko kwenye jina lako mwenyewe.">We build your website from your own Instagram photos, menu and prices. It works beautifully on phones, has WhatsApp buttons everywhere, and lives on your own domain.</p>
+    <div class="ctas">
+      <a class="btn p" href="#packages" data-sw="Tazama vifurushi">See packages</a>
+      <a class="btn o" href="https://wa.me/255786670743?text=Hi%20Radken%2C%20I%27d%20like%20a%20website%20for%20my%20business%3A%20" data-sw="Ongea nasi WhatsApp">Talk to us on WhatsApp</a>
+    </div>
+    <div class="facts">
+      <div><b data-sw="TZS 250,000">TZS 250,000</b><span data-sw="kuanzia">starting price</span></div>
+      <div><b data-sw="~siku 7">~7 days</b><span data-sw="hadi iwe hewani">to go live</span></div>
+      <div><b data-sw="Bure">Free</b><span data-sw="mfano kabla hujalipa">preview before you pay</span></div>
+    </div>
+  </div>
+  <div class="phones" aria-label="Two live client websites shown on phones">
+    <div class="phone a"><img src="img/alodi-phone.jpg" alt="Alodi V.I.P Apartments website on a phone"><small>alodivip.pages.dev</small></div>
+    <div class="phone b"><img src="img/haplodia-phone.jpg" alt="Haplodia Hardware website on a phone"><small>haplodia.pages.dev</small></div>
+  </div>
+</div></div>
+
+<section id="packages"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-sw="Chagua kifurushi kinachokufaa">Pick the package that fits</h2>
+    <p data-sw="Malipo ya mara moja kwa kujenga tovuti, kisha Care plan ya kila mwaka ili ibaki hewani. Bei zinajadilika kulingana na kazi.">A one-time price to build your site, then a yearly Care plan to keep it online. Prices are negotiable depending on the work.</p>
+  </div>
+  <div class="tiers">
+    <article class="tier">
+      <h3>Starter</h3>
+      <p class="for" data-sw="Kwa mgahawa, saluni au duka linalotaka kuonekana haraka.">For a restaurant, salon or shop that wants to be found fast.</p>
+      <div class="price">TZS 250,000<small data-sw="mara moja">one time</small></div>
+      <ul>
+        <li data-sw="Ukurasa mmoja mzuri, unaofanya kazi kwenye simu">One beautiful page that works on phones</li>
+        <li data-sw="Menyu au bidhaa zenye bei, kutoka Instagram yako">Menu or products with prices, from your Instagram</li>
+        <li data-sw="Vitufe vya WhatsApp na simu kila mahali">WhatsApp and call buttons everywhere</li>
+        <li data-sw="Ramani ya Google na muda wa kufungua">Google Maps and opening hours</li>
+        <li data-sw="Jina lako mwenyewe (.com), mwaka wa kwanza">Your own domain (.com), first year</li>
+      </ul>
+      <a class="btn n" href="https://wa.me/255786670743?text=Hi%20Radken%2C%20I%27m%20interested%20in%20the%20Starter%20website%20for%3A%20" data-sw="Chagua Starter">Choose Starter</a>
+    </article>
+    <article class="tier hl">
+      <span class="pop" data-sw="Inayochaguliwa zaidi">Most popular</span>
+      <h3>Business</h3>
+      <p class="for" data-sw="Kila kitu Starter inacho, pamoja na kila kitu biashara inahitaji ili ionekane ya kitaalamu.">Everything in Starter, plus what a business needs to look professional.</p>
+      <div class="price">TZS 500,000<small data-sw="hadi 700,000, mara moja">to 700,000, one time</small></div>
+      <ul>
+        <li data-sw="Kurasa 4–5: menyu/huduma, matukio, picha, kuhusu sisi, mawasiliano">4–5 pages: menu/services, events, gallery, about, contact</li>
+        <li data-sw="Fomu ya booking au oda inayokufikia moja kwa moja">Booking or order form that reaches you directly</li>
+        <li data-sw="Barua pepe ya kampuni, mfano info@biasharayako.com">Company email, e.g. info@yourbusiness.com</li>
+        <li data-sw="Google Business Profile ili uonekane kwenye Ramani za Google">Google Business Profile, so you show up on Google Maps</li>
+        <li data-sw="Nembo safi na muundo wa kadi za biashara">A clean logo and business card design</li>
+        <li data-sw="Kiingereza na Kiswahili">English and Swahili</li>
+      </ul>
+      <a class="btn p" href="https://wa.me/255786670743?text=Hi%20Radken%2C%20I%27m%20interested%20in%20the%20Business%20website%20package%20for%3A%20" data-sw="Chagua Business">Choose Business</a>
+    </article>
+    <article class="tier">
+      <h3>Shop</h3>
+      <p class="for" data-sw="Kwa biashara inayotaka wateja wanunue mtandaoni.">For businesses that want customers to buy online.</p>
+      <div class="price"><span data-sw="kuanzia">from</span> TZS 1,000,000<small data-sw="mara moja">one time</small></div>
+      <ul>
+        <li data-sw="Kila kitu kilicho kwenye Business">Everything in Business</li>
+        <li data-sw="Katalogi ya bidhaa yenye makundi na utafutaji">Product catalogue with categories and search</li>
+        <li data-sw="Kikapu cha manunuzi">Shopping cart</li>
+        <li data-sw="Malipo kwa M-Pesa, Tigo Pesa, Airtel Money au kadi">Payments by M-Pesa, Tigo Pesa, Airtel Money or card</li>
+        <li data-sw="Bei na bidhaa unazobadilisha mwenyewe">Prices and stock you update yourself</li>
+      </ul>
+      <a class="btn n" href="https://wa.me/255786670743?text=Hi%20Radken%2C%20I%27m%20interested%20in%20an%20online%20shop%20website%20for%3A%20" data-sw="Uliza kuhusu Shop">Ask about Shop</a>
+    </article>
+    <article class="tier">
+      <h3>Care plan</h3>
+      <p class="for" data-sw="Inaweka tovuti yako hewani na ikiwa sahihi, kila mwaka.">Keeps your site online and up to date, every year.</p>
+      <div class="price">TZS 100,000<small data-sw="kwa mwaka · TZS 120,000 ukiwa na barua pepe ya kampuni">per year · TZS 120,000 with company email</small></div>
+      <ul>
+        <li data-sw="Kulipia jina la tovuti (domain) kila mwaka">Domain renewal every year</li>
+        <li data-sw="Hosting ili tovuti ibaki hewani">Hosting, so your site stays online</li>
+        <li data-sw="Mabadiliko madogo: bei, picha, muda wa kufungua">Small updates: prices, photos, opening hours</li>
+        <li data-sw="Tunaangalia kila kitu kinafanya kazi">We check everything keeps working</li>
+      </ul>
+      <a class="btn n" href="https://wa.me/255786670743?text=Hi%20Radken%2C%20I%27d%20like%20to%20ask%20about%20the%20website%20Care%20plan." data-sw="Uliza kuhusu Care plan">Ask about Care plan</a>
+    </article>
+  </div>
+  <p class="note" data-sw="Una tayari baadhi ya hivi (domain, nembo, barua pepe)? Tutapunguza bei. Bei zote ni kwa Tanzania.">Already have some of these (a domain, a logo, email)? We'll take them off the price. All prices are for Tanzania.</p>
+</div></section>
+
+<section id="examples" class="ex"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-sw="Tovuti tulizojenga">Sites we've built</h2>
+    <p data-sw="Tovuti halisi za wateja wetu, ziko hewani sasa hivi. Zifungue kwenye simu yako.">Real client sites, live right now. Open them on your phone.</p>
+  </div>
+  <div class="examples">
+    <a class="case" href="https://alodivip.pages.dev/" target="_blank" rel="noopener"><img src="img/alodi-desk.jpg" alt="Alodi V.I.P Apartments website" loading="lazy"><div><h3>Alodi V.I.P Apartments</h3><p data-sw="Apartmenti za kifahari Goba zenye bwawa la kuogelea: vyumba, picha, bei na booking kwa WhatsApp.">Luxury apartments with a pool in Goba: rooms, gallery, prices and WhatsApp booking.</p><b>alodivip.pages.dev ↗</b></div></a>
+    <a class="case" href="https://haplodia.pages.dev/" target="_blank" rel="noopener"><img src="img/haplodia-desk.jpg" alt="Haplodia Hardware website" loading="lazy"><div><h3>Haplodia Hardware</h3><p data-sw="Duka la vifaa vya ujenzi Goba: bidhaa zenye bei, makundi, na oda kwa WhatsApp, kwa Kiswahili.">Building materials shop in Goba: priced products, categories and WhatsApp orders, in Swahili.</p><b>haplodia.pages.dev ↗</b></div></a>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-sw="Jinsi tunavyofanya kazi">How it works</h2>
+    <p data-sw="Unaona tovuti yako kabla ya kulipa chochote.">You see your website before you pay anything.</p>
+  </div>
+  <ol class="steps">
+    <li><h3 data-sw="Tunasoma biashara yako">We study your business</h3><p data-sw="Instagram yako, Google Maps na bei zako.">Your Instagram, Google Maps listing and prices.</p></li>
+    <li><h3 data-sw="Unapata mfano bure">You get a free preview</h3><p data-sw="Linki ya tovuti yako kwa picha zako halisi, ndani ya siku chache.">A link to your site with your real photos, within a few days.</p></li>
+    <li><h3 data-sw="Unakubali na kulipa">You approve and pay</h3><p data-sw="Tunarekebisha unachotaka, kisha unalipa kifurushi ulichochagua.">We adjust what you want, then you pay for your package.</p></li>
+    <li><h3 data-sw="Iko hewani">It goes live</h3><p data-sw="Kwenye jina lako mwenyewe, ndani ya siku 7 hivi.">On your own domain, in about 7 days.</p></li>
+  </ol>
+  <div class="sec-head" style="margin:40px 0 16px"><h2 style="font-size:24px" data-sw="Unaweza kuongeza">Optional extras</h2></div>
+  <div class="addons">
+    <span data-sw="Kurasa zaidi">Extra pages</span>
+    <span data-sw="Kupiga picha dukani au mgahawani">Photo visit to your shop or restaurant</span>
+    <span data-sw="Kumaliza haraka (siku 2–3)">Rush delivery (2–3 days)</span>
+    <span data-sw="Menyu unayobadilisha mwenyewe kwa Google Sheet">Menu you update yourself via Google Sheet</span>
+    <span data-sw="Social Autopilot kwa Instagram na Facebook">Social Autopilot for Instagram and Facebook</span>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div>
+    <h2 data-sw="Tutengenezee tovuti yako">Let's build your website</h2>
+    <p data-sw="Tutumie jina la biashara yako au linki ya Instagram, na tutakuandalia mfano bure.">Send us your business name or Instagram link and we'll prepare a free preview for you.</p>
+    <a class="btn p" href="https://wa.me/255786670743?text=Hi%20Radken%2C%20here%27s%20my%20business%20Instagram%20for%20a%20website%20preview%3A%20" data-sw="Tuma Instagram yako kwa WhatsApp">Send your Instagram on WhatsApp</a>
+  </div>
+  <div class="card"><dl>
+    <div><dt data-sw="Anayeendesha">Run by</dt><dd>Kenny Rodgers</dd></div>
+    <div><dt>WhatsApp</dt><dd><a href="https://wa.me/255786670743">+255 786 670 743</a></dd></div>
+    <div><dt data-sw="Barua pepe">Email</dt><dd><a href="mailto:kennyrodgers36@outlook.com">kennyrodgers36@outlook.com</a></dd></div>
+    <div><dt data-sw="Sehemu ya">Part of</dt><dd><a href="../">Radken Consolidated</a></dd></div>
+  </dl></div>
+</div></section>
+
+<footer><div class="wrap"><span>Radken Web Design · <a href="../">Radken Consolidated</a></span><span data-sw="Tovuti kwa biashara za Tanzania">Websites for Tanzanian businesses</span></div></footer>
+
+<script>
+{
+let LANG='en';
+function setLang(l){
+  LANG=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-sw]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=l==='sw'?el.dataset.sw:el.dataset.en});
+  document.querySelectorAll('#lang-toggle span').forEach(s=>s.classList.toggle('on',s.dataset.l===l));
+  try{localStorage.setItem('radken-lang',l)}catch(e){}
+}
+document.getElementById('lang-toggle').addEventListener('click',()=>setLang(LANG==='en'?'sw':'en'));
+let saved=null;try{saved=localStorage.getItem('radken-lang')}catch(e){}
+if(saved==='sw')setLang('sw');
+}
+</script>
+</body>
+</html>
