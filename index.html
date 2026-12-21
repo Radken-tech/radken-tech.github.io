@@ -132,8 +132,11 @@ section{padding-block:56px}
 .card span{color:var(--muted);font-size:14px}
 .card a{overflow-wrap:anywhere}
 
-footer{color:var(--muted);font-size:13px;padding-block:28px;border-top:1px solid var(--line)}
+footer{background:var(--navy);color:#A9BACF;font-size:13px;padding-block:28px 24px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Stewardship: Kenny's personal signature. The footer is brand navy so the logo's own background melts into it. */
+.steward{flex-basis:100%;display:flex;justify-content:center;margin-top:14px}
+.steward img{display:block;width:170px;height:auto}
 </style>
 </head>
 <body>
@@ -372,7 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Radken Consolidated · Dar es Salaam</span><span>Radken Systems, Radken Technologies, Radken People, Radken Graphics Kenya and Radken Graphics are divisions of Radken Consolidated · Photos: Theme Photos and Vitaly Gariev on Unsplash</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Radken Consolidated · Dar es Salaam</span><span>Radken Systems, Radken Technologies, Radken People, Radken Graphics Kenya and Radken Graphics are divisions of Radken Consolidated · Photos: Theme Photos and Vitaly Gariev on Unsplash</span><span class="steward"><img src="img/stewardship.webp" width="560" height="481" loading="lazy" alt="Stewardship: Aedifica ut servias (build to serve)" title="Build to serve"></span></div></footer>
 
 <script>
 (function(){
