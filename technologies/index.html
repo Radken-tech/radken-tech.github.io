@@ -170,6 +170,9 @@ section{padding-block:72px}
 
 footer{background:var(--navy);color:#9FB6D3;font-size:13px;border-top:1px solid #163A6E}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px}
+/* Stewardship: Kenny's personal signature, same as the homepage footer. */
+.steward{flex-basis:100%;display:flex;justify-content:center;margin-top:14px}
+.steward img{display:block;width:170px;height:auto}
 
 @media (max-width:860px){
   .hero .wrap,.about{grid-template-columns:1fr}
@@ -663,7 +666,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="wrap">
     <span>© 2026 Radken Technologies · IT Proposals · Policies · Specs · a division of <a href="../">Radken Consolidated</a></span>
     <span data-ke="Kenya">Dar es Salaam, Tanzania</span>
-  </div>
+    <span class="steward"><img src="../img/stewardship.webp" width="560" height="481" loading="lazy" alt="Stewardship: Aedifica ut servias (build to serve)" title="Build to serve"></span>
+</div>
 </footer>
 
 <script>
