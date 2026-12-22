@@ -46,6 +46,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal-bright);outlin
 .lang span{padding:6px 10px;color:var(--on-navy);opacity:.7}
 .switches{display:flex;gap:6px;flex-wrap:nowrap}
 .ctry span{white-space:nowrap}
+/* services offered or priced only in Tanzania are hidden in the Kenya view */
+[data-country="KE"] .tz-only{display:none!important}
 @media (max-width:520px){.ctry span b{display:none}.ctry span{padding:6px 8px}}
 .lang span.on{background:var(--teal-bright);color:var(--on-accent);opacity:1;font-weight:500}
 html[lang="sw"] .steps li::before{content:"Hatua " counter(st)}
@@ -486,7 +488,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         </div>
       </div>
       <p class="note" data-sw="Muda wa kukamilisha nyaraka unahesabiwa kuanzia malipo yako yanapothibitishwa.">Delivery times for documents count from when your payment is confirmed.</p>
-      <div class="gf" id="get-found">
+      <div class="gf tz-only" id="get-found">
         <div class="gf-main">
           <span class="eyebrow" data-sw="Tovuti">Websites</span>
           <h2 data-sw="Get Found: wateja wakupate, na wakufikie.">Get Found: be easy to find, and easy to reach.</h2>
@@ -509,26 +511,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <div class="head">
           <span class="eyebrow" data-sw="Huduma zaidi">More services</span>
           <h2 data-sw="Zaidi ya nyaraka: tunafanya kazi yenyewe pia.">Beyond documents: we do the work too.</h2>
-          <p data-sw="Bei za kuanzia zinazokadiriwa kwa soko la Dar es Salaam. Bei ya mwisho inategemea ukubwa wa kazi, na kila bei inajadilika: tuambie bajeti yako na tutakutafutia suluhisho.">Approximate starting prices for the Dar es Salaam market. The final price depends on the size of the job, and every price is open to negotiation: tell us your budget and we'll find something that works.</p>
+          <p data-sw="Bei za kuanzia zinazokadiriwa kwa soko la Dar es Salaam. Bei ya mwisho inategemea ukubwa wa kazi, na kila bei inajadilika: tuambie bajeti yako na tutakutafutia suluhisho." data-ke="Each job is quoted in KES after we understand its size. Tell us your budget and we'll find something that works." data-ke-sw="Kila kazi hupewa bei kwa KES baada ya kuelewa ukubwa wake. Tuambie bajeti yako na tutakutafutia suluhisho.">Approximate starting prices for the Dar es Salaam market. The final price depends on the size of the job, and every price is open to negotiation: tell us your budget and we'll find something that works.</p>
         </div>
         <div class="more-grid">
         <div class="more-card" id="svc-ict">
           <h3 data-sw="Ushauri wa TEHAMA na Msaada wa IT">ICT Consultancy &amp; IT Support</h3>
-          <p data-sw="Kazi za TEHAMA kwa vitendo jijini Dar es Salaam, kuanzia ushauri hadi ufungaji na msaada endelevu.">Hands-on IT work in Dar es Salaam, from advice to installation and ongoing support.</p>
+          <p data-sw="Kazi za TEHAMA kwa vitendo jijini Dar es Salaam, kuanzia ushauri hadi ufungaji na msaada endelevu." data-ke="Hands-on IT work in Kenya, from advice to installation and ongoing support." data-ke-sw="Kazi za TEHAMA kwa vitendo nchini Kenya, kuanzia ushauri hadi ufungaji na msaada endelevu.">Hands-on IT work in Dar es Salaam, from advice to installation and ongoing support.</p>
           <ul>
-            <li><span data-sw="Ushauri wa TEHAMA na teknolojia">IT consultancy and technology advisory</span><b data-sw="kuanzia TZS 150,000 / tathmini">from TZS 150,000 / assessment</b></li>
-            <li><span data-sw="Kubuni, kufunga na kusanidi mitandao">Network design, installation and configuration</span><b data-sw="kuanzia TZS 500,000 + vifaa">from TZS 500,000 + equipment</b></li>
-            <li><span data-sw="Kutatua matatizo ya kompyuta na programu">Computer hardware and software troubleshooting</span><b data-sw="kuanzia TZS 30,000 / kifaa">from TZS 30,000 / device</b></li>
-            <li><span data-sw="Kufunga, kusanidi na kutunza seva">Server installation, configuration and maintenance</span><b data-sw="kuanzia TZS 400,000 + vifaa">from TZS 400,000 + equipment</b></li>
-            <li><span data-sw="Usimamizi wa miundombinu ya TEHAMA">IT infrastructure management</span><b data-sw="kuanzia TZS 350,000 /mwezi">from TZS 350,000 /month</b></li>
-            <li><span data-sw="Kufunga na kusanidi CCTV">CCTV installation and configuration</span><b data-sw="kuanzia TZS 40,000 / kamera + vifaa">from TZS 40,000 / camera + equipment</b></li>
-            <li><span data-sw="Usimamizi wa Microsoft 365 na Active Directory">Microsoft 365 and Active Directory management</span><b data-sw="kuanzia TZS 300,000 / usanidi">from TZS 300,000 / setup</b></li>
-            <li><span data-sw="Kupanga na kutekeleza miradi ya TEHAMA">IT project planning and implementation</span><b data-sw="kuanzia TZS 500,000 / mradi">from TZS 500,000 / project</b></li>
-            <li><span data-sw="Msaada wa kiufundi na matengenezo ya TEHAMA">Technical support and IT maintenance</span><b data-sw="kuanzia TZS 250,000 /mwezi">from TZS 250,000 /month</b></li>
+            <li><span data-sw="Ushauri wa TEHAMA na teknolojia">IT consultancy and technology advisory</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 150,000 / tathmini">from TZS 150,000 / assessment</b></li>
+            <li><span data-sw="Kubuni, kufunga na kusanidi mitandao">Network design, installation and configuration</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 500,000 + vifaa">from TZS 500,000 + equipment</b></li>
+            <li><span data-sw="Kutatua matatizo ya kompyuta na programu">Computer hardware and software troubleshooting</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 30,000 / kifaa">from TZS 30,000 / device</b></li>
+            <li><span data-sw="Kufunga, kusanidi na kutunza seva">Server installation, configuration and maintenance</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 400,000 + vifaa">from TZS 400,000 + equipment</b></li>
+            <li><span data-sw="Usimamizi wa miundombinu ya TEHAMA">IT infrastructure management</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 350,000 /mwezi">from TZS 350,000 /month</b></li>
+            <li><span data-sw="Kufunga na kusanidi CCTV">CCTV installation and configuration</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 40,000 / kamera + vifaa">from TZS 40,000 / camera + equipment</b></li>
+            <li><span data-sw="Usimamizi wa Microsoft 365 na Active Directory">Microsoft 365 and Active Directory management</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 300,000 / usanidi">from TZS 300,000 / setup</b></li>
+            <li><span data-sw="Kupanga na kutekeleza miradi ya TEHAMA">IT project planning and implementation</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 500,000 / mradi">from TZS 500,000 / project</b></li>
+            <li><span data-sw="Msaada wa kiufundi na matengenezo ya TEHAMA">Technical support and IT maintenance</span><b data-ke="Price on request" data-ke-sw="Bei kwa maombi" data-sw="kuanzia TZS 250,000 /mwezi">from TZS 250,000 /month</b></li>
           </ul>
           <a class="req" href="https://wa.me/255719082119?text=Hi%20Radken%20Technologies%2C%20I%27d%20like%20a%20quote%20%28open%20to%20negotiation%29%20for%20ICT%20Consultancy%20%26%20IT%20Support%3A%20%5Bwhat%20you%20need%5D." target="_blank" rel="noopener" data-wa-en="Hi Radken Technologies, I&#x27;d like a quote (open to negotiation) for ICT Consultancy &amp; IT Support: [what you need]." data-wa-sw="Habari Radken Technologies, naomba bei ya Ushauri wa TEHAMA na Msaada wa IT: [unachohitaji]." data-sw="Omba bei au jadili bei">Get a quote or negotiate</a>
         </div>
-        <div class="more-card" id="svc-design">
+        <div class="more-card tz-only" id="svc-design">
           <h3 data-sw="Ubunifu wa Michoro na Chapa">Graphic Design &amp; Branding</h3>
           <p data-sw="Michoro inayoipa biashara yako mwonekano wazi na wa kitaalamu, kwa kuchapisha na mtandaoni.">Designs that give your business a clear, professional look, in print and online.</p>
           <ul>
@@ -543,7 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           </ul>
           <a class="req" href="https://wa.me/255719082119?text=Hi%20Radken%20Technologies%2C%20I%27d%20like%20a%20quote%20%28open%20to%20negotiation%29%20for%20Graphic%20Design%20%26%20Branding%3A%20%5Bwhat%20you%20need%5D." target="_blank" rel="noopener" data-wa-en="Hi Radken Technologies, I&#x27;d like a quote (open to negotiation) for Graphic Design &amp; Branding: [what you need]." data-wa-sw="Habari Radken Technologies, naomba bei ya Ubunifu wa Michoro na Chapa: [unachohitaji]." data-sw="Omba bei au jadili bei">Get a quote or negotiate</a>
         </div>
-        <div class="more-card" id="svc-social">
+        <div class="more-card tz-only" id="svc-social">
           <h3 data-sw="Usimamizi wa Mitandao ya Kijamii na Masoko ya Kidijitali">Social Media Management &amp; Digital Marketing</h3>
           <p data-sw="Tunaendesha kurasa na kampeni zako ili watu sahihi zaidi wakupate.">We run your pages and campaigns so more of the right people find you.</p>
           <ul>
@@ -607,7 +609,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <h2 data-sw="Inaendeshwa na mtaalamu wa TEHAMA mwenye uzoefu wa kazi halisi.">Run by an IT professional who has done the work.</h2>
       </div>
       <div>
-        <p data-sw="Mshauri wako wa TEHAMA ni Emmanuel Shirima, Mshauri Mkuu wa TEHAMA wa Radken Technologies aliyeko Dar es Salaam. Kazi zetu zinahusu mitandao ya taasisi, usalama wa mtandao, ukaguzi wa maeneo na uandishi wa nyaraka za kiufundi. Radken Consolidated inasimamiwa na Kenny Rodgers." data-ke="Your IT consultant is Emmanuel Shirima, Lead IT Consultant at Radken Technologies, based in Dar es Salaam. Our work covers enterprise networks, network security, site surveys and technical documentation. Radken Consolidated is managed by Kenny Rodgers. In Kenya, your contact is Simon Kimani." data-ke-sw="Mshauri wako wa TEHAMA ni Emmanuel Shirima, Mshauri Mkuu wa TEHAMA wa Radken Technologies aliyeko Dar es Salaam. Kazi zetu zinahusu mitandao ya taasisi, usalama wa mtandao, ukaguzi wa maeneo na uandishi wa nyaraka za kiufundi. Radken Consolidated inasimamiwa na Kenny Rodgers. Nchini Kenya, mwakilishi wako ni Simon Kimani.">Your IT consultant is Emmanuel Shirima, Lead IT Consultant at Radken Technologies, based in Dar es Salaam. Our work covers enterprise networks, network security, site surveys and technical documentation. Radken Consolidated is managed by Kenny Rodgers.</p>
+        <p data-sw="Mshauri wako wa TEHAMA ni Emmanuel Shirima, Mshauri Mkuu wa TEHAMA wa Radken Technologies aliyeko Dar es Salaam. Kazi zetu zinahusu mitandao ya taasisi, usalama wa mtandao, ukaguzi wa maeneo na uandishi wa nyaraka za kiufundi. Radken Consolidated inasimamiwa na Kenny Rodgers." data-ke="Your IT lead in Kenya is Sunday Komba, based in Nairobi. His work covers fibre and Wi-Fi networks, servers, CCTV and access control, and security assessments, with projects in Kenya, Tanzania and South Sudan. Radken Consolidated is managed by Kenny Rodgers." data-ke-sw="Kiongozi wako wa TEHAMA nchini Kenya ni Sunday Komba, aliyeko Nairobi. Kazi zake zinahusu mitandao ya fibre na Wi-Fi, seva, CCTV na udhibiti wa milango, na tathmini za usalama, akiwa na miradi Kenya, Tanzania na Sudan Kusini. Radken Consolidated inasimamiwa na Kenny Rodgers.">Your IT consultant is Emmanuel Shirima, Lead IT Consultant at Radken Technologies, based in Dar es Salaam. Our work covers enterprise networks, network security, site surveys and technical documentation. Radken Consolidated is managed by Kenny Rodgers.</p>
         <p data-sw="Nyaraka hizi zinatokana na kazi halisi: cha kukagua unapotembelea eneo, kile wasambazaji huacha kwenye nukuu zao, na kile wakaguzi huomba kuona.">The documents come from real field work: what to check on a site visit, what suppliers leave out of quotes, and what auditors ask to see.</p>
         <ul class="creds">
           <li data-sw="Ukaguzi wa maeneo kwa mtandao na CCTV">Network &amp; CCTV site surveys</li>
@@ -631,7 +633,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="cards">
         <div class="card">
           <small data-sw="Simu na WhatsApp">Phone &amp; WhatsApp</small>
-          <div class="val" id="v-phone" data-ke="+254 795 685 178">+255 719 082 119</div>
+          <div class="val" id="v-phone" data-ke="+254 716 783 315">+255 719 082 119</div>
           <div class="acts">
             <button class="chip" type="button" data-copy="v-phone" data-sw="Nakili">Copy</button>
             <a class="chip" href="https://wa.me/255719082119?text=Hi%20Radken%20Technologies%2C%20I%27m%20from%20%5Bschool/clinic%20name%5D%20and%20I%20need%20help%20with%20an%20IT%20document." target="_blank" rel="noopener" data-wa-en="Hi Radken Technologies, I&#x27;m from [school/clinic name] and I need help with an IT document." data-wa-sw="Habari Radken Technologies, natoka [jina la shule/kliniki] na ninahitaji msaada wa nyaraka ya TEHAMA." data-sw="Fungua WhatsApp">Open WhatsApp</a>
@@ -639,7 +641,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         </div>
         <div class="card">
           <small data-sw="Barua pepe">Email</small>
-          <div class="val" id="v-email" data-ke="slicksigns63@gmail.com">emmanuelshirima4@gmail.com</div>
+          <div class="val" id="v-email" data-ke="sunadolftech@gmail.com">emmanuelshirima4@gmail.com</div>
           <div class="acts">
             <button class="chip" type="button" data-copy="v-email" data-sw="Nakili">Copy</button>
             <a class="chip" data-mail href="mailto:emmanuelshirima4@gmail.com" data-sw="Andika barua pepe">Write email</a>
@@ -647,8 +649,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         </div>
         <div class="card">
           <small data-sw="Mahali">Location</small>
-          <div class="val" data-ke="Kenya">Dar es Salaam, Tanzania</div>
-          <p style="font-size:14px;color:#C3D6EE" data-sw="Kazi za ufungaji, msaada wa TEHAMA na ziara za eneo zinafanyika Dar es Salaam. Nyaraka na kazi za mtandaoni zinafanyika kwa mbali kwa wateja popote Tanzania." data-ke="Work is done remotely, so we serve clients anywhere in Kenya." data-ke-sw="Kazi hufanyika kwa mbali, hivyo tunahudumia wateja popote Kenya.">Installation, IT support and site visits are in Dar es Salaam. Documents and online work are done remotely for clients anywhere in Tanzania.</p>
+          <div class="val" data-ke="Nairobi, Kenya">Dar es Salaam, Tanzania</div>
+          <p style="font-size:14px;color:#C3D6EE" data-sw="Kazi za ufungaji, msaada wa TEHAMA na ziara za eneo zinafanyika Dar es Salaam. Nyaraka na kazi za mtandaoni zinafanyika kwa mbali kwa wateja popote Tanzania." data-ke="Installation, IT support and site visits are arranged from Nairobi. Documents and online work are done remotely for clients anywhere in Kenya." data-ke-sw="Kazi za ufungaji, msaada wa TEHAMA na ziara za eneo hupangwa kutoka Nairobi. Nyaraka na kazi za mtandaoni zinafanyika kwa mbali kwa wateja popote Kenya.">Installation, IT support and site visits are in Dar es Salaam. Documents and online work are done remotely for clients anywhere in Tanzania.</p>
         </div>
       </div>
       <p class="pay" data-sw="Malipo: Airtel Money, jina la akaunti Kenny Rodgers, kwenye +255 786 670 743. Daima taja namba ya kumbukumbu ya proforma yako." data-ke="Payment: M-Pesa or bank transfer. The details come with your proforma. Always quote your proforma reference." data-ke-sw="Malipo: M-Pesa au benki. Maelezo yanakuja pamoja na proforma yako. Daima taja namba ya kumbukumbu ya proforma yako.">Payment: Airtel Money, account name Kenny Rodgers, on +255 786 670 743. Always quote your proforma reference.</p>
@@ -672,8 +674,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <script>
 var LANG='en', CTRY='TZ';
-/* Each market has its own contact; Kenya enquiries go to Simon Kimani */
-var CONTACTS={TZ:{wa:'255719082119',email:'emmanuelshirima4@gmail.com'},KE:{wa:'254795685178',email:'slicksigns63@gmail.com'}};
+/* Each market has its own contact; Kenya enquiries go to Sunday Komba */
+var CONTACTS={TZ:{wa:'255719082119',email:'emmanuelshirima4@gmail.com'},KE:{wa:'254716783315',email:'sunadolftech@gmail.com'}};
 var WORDS={en:{copied:'Copied',selected:'Selected'},sw:{copied:'Imenakiliwa',selected:'Imechaguliwa'}};
 function waHref(msg){ return 'https://wa.me/'+CONTACTS[CTRY].wa+'?text='+encodeURIComponent(msg); }
 /* Text picks by country, then language: Kenya text (data-ke / data-ke-sw) where it exists, otherwise the Tanzania text */
@@ -703,15 +705,15 @@ function setLang(l){
 document.getElementById('lang-toggle').addEventListener('click', function(){ setLang(LANG==='en'?'sw':'en'); });
 function setCountry(c){
   CTRY=c==='KE'?'KE':'TZ';
+  document.documentElement.setAttribute('data-country',CTRY);
   document.querySelectorAll('#ctry-toggle span').forEach(function(sp){ sp.classList.toggle('on', sp.dataset.c===CTRY); });
   try{ localStorage.setItem('radken-country', CTRY); }catch(e){}
   setLang(LANG);
 }
 document.getElementById('ctry-toggle').addEventListener('click', function(){ setCountry(CTRY==='TZ'?'KE':'TZ'); });
-/* ?ke or ?country=ke in the link opens the Kenya version (used in Simon's emails); otherwise the visitor's last choice */
-/* Kenya is paused for Radken Technologies (Nov 2026): the switch is hidden and every visitor sees the Tanzania version.
-   Set KENYA_OPEN to true to bring the Kenya version back. */
-var KENYA_OPEN=false;
+/* ?ke or ?country=ke in the link opens the Kenya version (used for Kenyan clients); otherwise the visitor's last choice */
+/* Kenya reopened Dec 2026 with Sunday Komba as lead. Set KENYA_OPEN to false to hide the switch and show only Tanzania. */
+var KENYA_OPEN=true;
 if(!KENYA_OPEN){ document.getElementById('ctry-toggle').hidden=true; try{ localStorage.removeItem('radken-country'); }catch(e){} }
 (function(){
   if(!KENYA_OPEN) return;
